@@ -1,0 +1,53 @@
+/* A silhueta cobre a caixa do pote inteira, na proporção 360 x 440. */
+.esqueleto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 500ms var(--curva);
+}
+
+.oculto {
+  opacity: 0;
+}
+
+.tampa {
+  fill: var(--cor-kraft);
+}
+
+.corpo {
+  fill: var(--cor-kraft-claro);
+}
+
+.rotulo {
+  fill: var(--cor-creme);
+  opacity: 0.6;
+}
+
+.painel {
+  fill: var(--cor-creme);
+}
+
+/* O brilho atravessa o pote da esquerda para a direita, sem parar. */
+.brilho {
+  animation: brilho 1.6s ease-in-out infinite;
+}
+
+.oculto .brilho {
+  animation: none;
+}
+
+@keyframes brilho {
+  to {
+    transform: translateX(720px);
+  }
+}
+
+/* Quem pede menos movimento vê a silhueta parada. */
+@media (prefers-reduced-motion: reduce) {
+  .brilho {
+    animation: none;
+    display: none;
+  }
+}

@@ -1,0 +1,198 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--altura-cabecalho);
+  -webkit-text-size-adjust: 100%;
+  /* Guarda o lugar da barra de rolagem, para a página não pular quando ela some. */
+  scrollbar-gutter: stable;
+  /*
+   * As manchas de geleia saem pela lateral de propósito. O corte precisa estar
+   * no <html> e no <body>: só no <body> ele vai para a janela e deixa de cortar,
+   * e no celular a página fica mais larga que a tela.
+   */
+  overflow-x: clip;
+  /* Cursor da marca: a ponta de seta do carrossel, em café (e em canela no que se clica). */
+  --cursor-seta: url('/img/marca/cursor-seta.svg') 8 8, default;
+  --cursor-clique: url('/img/marca/cursor-seta-clique.svg') 8 8, pointer;
+  cursor: var(--cursor-seta);
+}
+
+a,
+button,
+summary,
+label,
+select,
+[role='button'] {
+  cursor: var(--cursor-clique);
+}
+
+input,
+textarea {
+  cursor: text;
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+  cursor: var(--cursor-clique);
+}
+
+/* Com um diálogo aberto (produto ou sacola), a página de trás não rola. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-baunilha);
+  color: var(--cor-cacau);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--cor-canela);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness var(--dur-rapida) var(--curva);
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-canela);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/*
+ * Depois de um toque ou clique, sem contorno de foco: o navegador do celular o
+ * mostrava como um bloco em volta do que foi tocado (e do pote, quando o foco
+ * volta a ele ao fechar os detalhes). Pelo teclado, o contorno continua. Nos
+ * campos de texto, também, para saber onde se digita.
+ */
+html[data-entrada='ponteiro'] :focus-visible:not(input, textarea, select) {
+  outline: none !important;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Utilitários */
+
+.conteudo {
+  width: min(100% - 2 * var(--margem), var(--largura));
+  margin-inline: auto;
+}
+
+.rotulo {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-cobre);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+}
+
+.somente-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: absolute;
+  left: var(--margem);
+  top: -100px;
+  z-index: 100;
+  padding: var(--esp-3) var(--esp-5);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-cacau);
+  color: var(--cor-baunilha);
+  font-weight: 700;
+}
+
+.pular:focus {
+  top: var(--esp-3);
+}
+
+/*
+ * Progresso de rolagem. O componente LeitorRolagem escreve --p (de 0 a 1) em
+ * cada elemento com data-progresso. Sem a classe "movimento" no <html>
+ * (sem JavaScript), vale o estado final (--p: 1).
+ */
+[data-progresso] {
+  --p: 1;
+}
+
+html.movimento [data-progresso] {
+  --p: 0;
+}
+
+/* A cena do pote vale para todos. Com menos movimento, só o deslize até as âncoras desliga. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

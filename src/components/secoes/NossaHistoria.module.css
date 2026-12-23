@@ -1,0 +1,214 @@
+/* Sobre a geleia de laranja, todo texto é o café do logo (~5,7:1), e o foco também. */
+.secao {
+  position: relative;
+  padding-block: calc(var(--esp-secao) * 0.7) calc(var(--esp-secao) + var(--esp-7));
+  background: var(--cor-geleia);
+  color: var(--cor-sobre-geleia);
+}
+
+.secao :focus-visible {
+  outline-color: var(--cor-sobre-geleia);
+}
+
+/*
+ * A superfície fica acima da seção, sobre o fim da abertura: é nela que o
+ * fio de geleia cai.
+ */
+.superficie {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: clamp(44px, 7vw, 92px);
+  pointer-events: none;
+}
+
+.superficie svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--cor-geleia);
+}
+
+/* Respingos de onde o fio bate, em volta do centro. */
+.respingo {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--cor-geleia);
+  transform: scale(var(--p));
+  transition: transform var(--dur-rapida) linear;
+}
+
+.respingo:nth-of-type(1) {
+  left: calc(50% - 58px);
+  bottom: 78%;
+  width: 16px;
+  height: 16px;
+}
+
+.respingo:nth-of-type(2) {
+  left: calc(50% + 34px);
+  bottom: 92%;
+  width: 12px;
+  height: 12px;
+}
+
+.respingo:nth-of-type(3) {
+  left: calc(50% - 96px);
+  bottom: 54%;
+  width: 9px;
+  height: 9px;
+}
+
+.respingo:nth-of-type(4) {
+  left: calc(50% + 78px);
+  bottom: 62%;
+  width: 18px;
+  height: 18px;
+  background: var(--cor-geleia-viva);
+}
+
+.respingo:nth-of-type(5) {
+  left: calc(50% + 12px);
+  bottom: 124%;
+  width: 7px;
+  height: 7px;
+}
+
+.fundo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Tamanho, lugar e ritmo de cada fruta. Ficam nas beiradas e no respiro da seção, fora do texto. */
+.fruta1 {
+  top: 6%;
+  left: 2%;
+  width: clamp(88px, 11vw, 168px);
+  --inclinacao: -18deg;
+  --viagem: 90px;
+  --giro: 26deg;
+}
+
+.fruta2 {
+  top: 22%;
+  right: -1.5%;
+  width: clamp(72px, 9vw, 140px);
+  --inclinacao: 14deg;
+  --viagem: 150px;
+  --giro: -22deg;
+}
+
+.fruta3 {
+  top: 58%;
+  left: 4%;
+  width: clamp(48px, 5.5vw, 88px);
+  --viagem: 60px;
+  --giro: 40deg;
+}
+
+.fruta4 {
+  right: 2%;
+  bottom: 4%;
+  width: clamp(100px, 12vw, 184px);
+  --inclinacao: 8deg;
+  --viagem: 110px;
+  --giro: -16deg;
+}
+
+/* Com as colunas empilhadas, a assinatura fica no centro: a fruta vai para o lado. */
+.fruta5 {
+  bottom: 1.5%;
+  left: 72%;
+  width: clamp(54px, 6vw, 96px);
+  --inclinacao: 24deg;
+  --viagem: 170px;
+  --giro: 30deg;
+}
+
+.fruta6 {
+  top: 3%;
+  right: 6%;
+  width: clamp(40px, 4.4vw, 68px);
+  --viagem: 200px;
+  --giro: -36deg;
+}
+
+.fruta7 {
+  top: 80%;
+  left: 18%;
+  width: clamp(56px, 6.6vw, 104px);
+  --inclinacao: -10deg;
+  --viagem: 130px;
+  --giro: 18deg;
+}
+
+.grade {
+  position: relative;
+  display: grid;
+  gap: var(--esp-7);
+  align-items: center;
+}
+
+.moldura {
+  justify-self: center;
+  width: min(80%, 420px);
+  padding: var(--esp-3);
+  border: 1.5px solid var(--cor-sobre-geleia);
+  border-radius: var(--raio-arco);
+}
+
+.midia {
+  display: block;
+}
+
+.foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  object-fit: cover;
+  border-radius: var(--raio-arco);
+}
+
+.texto {
+  display: grid;
+  gap: var(--esp-4);
+  justify-items: center;
+  max-width: 36rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Cores do texto sobre a geleia: mudam com o sabor do carrossel (dados/sabores-da-cena.ts). */
+.secao .rotulo {
+  color: var(--cor-sobre-geleia);
+}
+
+/*
+ * Assinatura sempre em prata clara, como a tampa, em qualquer sabor. Sobre o
+ * laranja o contraste fica em ~2,2:1, abaixo do AA (exceção aceita por Lisboa):
+ * a sombra fina em marrom ajuda a separar a letra do fundo.
+ */
+.assinatura {
+  color: var(--cor-prata-clara);
+  text-shadow: 0 1px 1px rgb(63 29 11 / 0.55);
+}
+
+.assinatura {
+  font-family: var(--fonte-assinatura);
+  font-size: var(--fs-script);
+  line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+  .fruta5 {
+    bottom: 6%;
+    left: 44%;
+  }
+
+  .grade {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--esp-9);
+  }
+}

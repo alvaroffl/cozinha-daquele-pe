@@ -1,0 +1,96 @@
+/* Página da Rosangela: letra e botões grandes, uma coisa de cada vez. */
+.pagina {
+  display: grid;
+  gap: var(--esp-5);
+  max-width: var(--largura-texto);
+  padding-block: var(--esp-secao);
+  font-size: 1.125rem;
+}
+
+.titulo {
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+  text-align: center;
+  /* Depois de um botão, a página volta aqui, abaixo do cabeçalho fixo. */
+  scroll-margin-top: 120px;
+}
+
+.cartao {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-5);
+  border: var(--borda);
+  border-radius: var(--raio-md);
+  background: var(--cor-creme);
+  overflow-wrap: anywhere;
+}
+
+.cartao ul {
+  padding-left: var(--esp-5);
+}
+
+.cartao input[type='text'] {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--esp-3) var(--esp-4);
+  border: 1.5px solid var(--cor-cacau-suave);
+  border-radius: var(--raio-sm);
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+.certeza {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 44px;
+}
+
+.certeza input {
+  width: 28px;
+  height: 28px;
+  accent-color: var(--cor-alecrim);
+}
+
+.botao {
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-alecrim);
+  color: var(--cor-creme);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao:active {
+  background: var(--cor-alecrim-escuro);
+}
+
+.saida {
+  text-align: center;
+}
+
+.saida button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--cor-cacau);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--cor-canela);
+  cursor: pointer;
+}
+
+.aviso,
+.erro {
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.erro {
+  color: var(--cor-cereja);
+}

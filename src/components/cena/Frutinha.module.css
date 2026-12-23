@@ -1,0 +1,16 @@
+/*
+ * --viagem: quanto a fruta sobe ao longo da passagem da seção pela tela.
+ * --giro: quanto ela gira nesse caminho. --inclinacao: o ângulo de partida.
+ * Cada fruta tem os seus, e é isso que dá a sensação de boiar.
+ */
+.frutinha {
+  position: absolute;
+  display: block;
+  height: auto;
+  overflow: visible;
+  color: var(--cor-geleia-sombra);
+  pointer-events: none;
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * var(--viagem, 80px)))
+    rotate(calc(var(--inclinacao, 0deg) + (var(--p, 0.5) - 0.5) * var(--giro, 20deg)));
+  transition: transform var(--dur-rapida) linear;
+}

@@ -1,0 +1,77 @@
+.carrossel {
+  display: grid;
+  justify-items: center;
+}
+
+/* O pote no centro. */
+.palco {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+
+/* Os ingredientes em volta do pote, numa caixa do tamanho dele. */
+.emVolta {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: min(54vw, 260px);
+  height: 88%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* O carrossel de sabores (setas, bolinhas e contagem), entre o pote e o sabor. */
+.bolinhas {
+  margin-top: var(--esp-5);
+  max-width: 100%;
+}
+
+/* O pote inteiro é clicável e abre os detalhes. */
+.pote {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: min(54vw, 260px);
+  height: 88%;
+  translate: -50% 0;
+  border-radius: var(--raio-lg);
+  cursor: var(--cursor-clique);
+}
+
+.pote:focus-visible {
+  outline: 3px solid var(--cor-canela);
+  outline-offset: 3px;
+}
+
+/* Embaixo do pote: o sabor, o nome, a descrição e a compra. */
+.info {
+  display: grid;
+  margin-top: var(--esp-2);
+  justify-items: center;
+  gap: var(--esp-3);
+  width: min(100%, 420px);
+  text-align: center;
+}
+
+/* Sem contador (grupo com um produto só), o mesmo respiro entre o pote e o sabor. */
+.sozinho {
+  margin-top: 52px;
+}
+
+.nome {
+  font-size: var(--fs-h3);
+}
+
+.descricao {
+  color: var(--cor-cacau-suave);
+}
+
+.detalhes {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+

@@ -1,0 +1,210 @@
+/*
+ * O carrossel de sabores: [seta] [janela de bolinhas] [seta] e a contagem
+ * embaixo. A janela mostra --mostrar bolinhas (3 no celular, 5 no
+ * computador, ou todas, se forem menos) e desliza sozinha.
+ */
+.carrossel {
+  --lado: 48px;
+  /* Maior que a folga: assim nenhuma ponta da bolinha seguinte aparece na borda. */
+  --vao-bolinhas: var(--esp-3);
+  --mostrar: min(3, var(--quantas));
+  /*
+   * Folga em volta das bolinhas: a escolhida cresce 18% (9% de cada lado) e
+   * ganha um anel de 3px. Sem ela, a janela cortava o anel, principalmente
+   * quando o sabor escolhido é o primeiro ou o último.
+   */
+  --folga: calc(var(--lado) * 0.09 + 6px);
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-1);
+  transition: opacity var(--dur-media) var(--curva);
+}
+
+.carrossel[data-visiveis='false'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+}
+
+.trilho {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--vao-bolinhas);
+  /* Largura de --mostrar bolinhas, mais a folga do anel da escolhida. */
+  width: calc(var(--mostrar) * var(--lado) + (var(--mostrar) - 1) * var(--vao-bolinhas) + 2 * var(--folga));
+  padding: var(--folga) var(--folga) max(var(--folga), var(--esp-3));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  /* Só a beirada se apaga, para a ponta de uma bolinha vizinha não aparecer; o anel fica inteiro. */
+  mask-image: linear-gradient(to right, transparent, #000 3px, #000 calc(100% - 3px), transparent);
+}
+
+.trilho::-webkit-scrollbar {
+  display: none;
+}
+
+/* As setas: a ponta cheia, em café, que antes ficava ao lado do pote. */
+.seta {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cor-logo);
+  cursor: var(--cursor-clique);
+  transition:
+    color var(--dur-rapida) var(--curva),
+    scale var(--dur-rapida) var(--curva);
+}
+
+.seta svg {
+  width: 70%;
+  height: 70%;
+  overflow: visible;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 3px 4px rgb(63 29 11 / 0.22));
+}
+
+.seta:active {
+  scale: 0.9;
+}
+
+.seta:focus-visible {
+  outline: 3px solid var(--cor-canela);
+  outline-offset: 2px;
+  border-radius: var(--raio-sm);
+}
+
+@media (hover: hover) {
+  .seta:hover {
+    color: var(--cor-cacau);
+    scale: 1.12;
+  }
+}
+
+/* Área de toque de 48px; a foto fica dentro, com um anel claro. */
+.bolinha {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--lado);
+  height: var(--lado);
+  padding: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cor-creme);
+  box-shadow:
+    0 0 0 1px var(--cor-kraft),
+    0 4px 10px rgb(74 52 38 / 0.12);
+  cursor: var(--cursor-clique);
+  transition:
+    scale var(--dur-rapida) var(--curva),
+    box-shadow var(--dur-rapida) var(--curva);
+}
+
+.bolinha img,
+.semFoto {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.semFoto {
+  background: var(--cor-anel);
+}
+
+/* A escolhida: maior e só com o anel na cor da geleia, sem sombra embaixo. */
+.bolinha[aria-pressed='true'] {
+  scale: 1.18;
+  box-shadow: 0 0 0 3px var(--cor-anel);
+}
+
+.bolinha:focus-visible {
+  outline: 3px solid var(--cor-canela);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .bolinha:hover:not([aria-pressed='true']) {
+    scale: 1.08;
+  }
+}
+
+/* A contagem: "2 de 6". */
+.contagem {
+  margin: 0;
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 600px) {
+  .carrossel {
+    --lado: 56px;
+    --vao-bolinhas: var(--esp-3);
+    --mostrar: min(5, var(--quantas));
+  }
+
+  .linha {
+    gap: var(--esp-3);
+  }
+
+  .seta {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* Telas baixas: o carrossel mais compacto, ainda com 44px de toque. */
+@media (max-width: 599px) and (max-height: 760px), (orientation: landscape) and (max-height: 500px) {
+  .carrossel {
+    --lado: 44px;
+    --mostrar: min(3, var(--quantas));
+    gap: 0;
+  }
+
+  .linha {
+    gap: var(--esp-1);
+  }
+
+  .trilho {
+    padding-block: var(--folga);
+  }
+
+  .seta {
+    width: 44px;
+    height: 44px;
+  }
+
+  .contagem {
+    font-size: var(--fs-label);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bolinha,
+  .seta {
+    transition: none;
+  }
+
+  .trilho {
+    scroll-behavior: auto;
+  }
+}

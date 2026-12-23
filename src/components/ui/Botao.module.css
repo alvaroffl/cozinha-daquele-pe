@@ -1,0 +1,81 @@
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 48px;
+  padding: var(--esp-3) 28px;
+  border: 1.5px solid transparent;
+  border-radius: var(--raio-pilula);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-rapida) var(--curva),
+    color var(--dur-rapida) var(--curva),
+    transform var(--dur-rapida) var(--curva);
+}
+
+.botao svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.botao:active {
+  transform: translateY(1px);
+}
+
+.total {
+  width: 100%;
+}
+
+.primario {
+  background: var(--cor-alecrim);
+  color: var(--cor-creme);
+}
+
+.destaque {
+  background: var(--cor-cacau);
+  color: var(--cor-baunilha);
+}
+
+.secundario {
+  border-color: var(--cor-cacau);
+  color: var(--cor-cacau);
+}
+
+/* Sobre a geleia: fundo claro e foco claro. */
+.claro {
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+}
+
+.claro:focus-visible {
+  outline-color: var(--cor-creme);
+}
+
+@media (hover: hover) {
+  .primario:hover {
+    background: var(--cor-alecrim-escuro);
+    transform: translateY(-1px);
+  }
+
+  .destaque:hover {
+    background: var(--cor-cacau-escuro);
+    transform: translateY(-1px);
+  }
+
+  .secundario:hover {
+    background: var(--cor-cacau);
+    color: var(--cor-baunilha);
+  }
+
+  .claro:hover {
+    background: var(--cor-baunilha);
+    transform: translateY(-1px);
+  }
+}

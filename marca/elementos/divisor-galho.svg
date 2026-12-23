@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="32" viewBox="0 0 120 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Divisor da marca: galho pequeno que fica no centro de uma linha fina (Mel ou Canela).
+       As linhas dos lados são feitas no CSS. -->
+  <defs>
+    <path id="folha-divisor" d="M0 0C4.3-4.1 11.4-4.1 16 0C11.4 4.1 4.3 4.1 0 0ZM2.1 0H13.9"/>
+  </defs>
+  <path d="M18 17C38 13 82 13 102 17"/>
+  <use href="#folha-divisor" transform="translate(18 17) rotate(172)"/>
+  <use href="#folha-divisor" transform="translate(102 17) rotate(8)"/>
+  <use href="#folha-divisor" transform="translate(38 14.4) rotate(-138)"/>
+  <use href="#folha-divisor" transform="translate(48 13.8) rotate(146)"/>
+  <use href="#folha-divisor" transform="translate(82 14.4) rotate(-42)"/>
+  <use href="#folha-divisor" transform="translate(72 13.8) rotate(34)"/>
+  <path d="M60 14.2V17"/>
+  <circle cx="60" cy="20.5" r="3.6" fill="currentColor" stroke="none"/>
+</svg>

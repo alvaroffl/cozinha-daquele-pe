@@ -1,0 +1,238 @@
+/*
+ * O toast do aviso, no canto inferior direito da tela, por cima do site, sem
+ * escurecer nem bloquear nada. No celular, fica no alto (veja abaixo).
+ */
+.toast {
+  position: fixed;
+  right: max(var(--esp-4), env(safe-area-inset-right));
+  bottom: max(var(--esp-4), env(safe-area-inset-bottom));
+  /* Acima da página (até 11), abaixo do cabeçalho (20), para não cobrir o menu do celular aberto. */
+  z-index: 15;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--esp-2);
+  width: min(360px, calc(100vw - 2 * var(--esp-4)));
+  overflow: hidden;
+  padding: var(--esp-4) var(--esp-2) var(--esp-4) var(--esp-4);
+  border: 2px solid var(--cor-cacau);
+  border-radius: var(--raio-lg);
+  background: var(--cor-creme);
+  box-shadow: var(--sombra-2);
+  color: var(--cor-cacau);
+  /* Entra subindo um instante depois da página. */
+  animation: toast-chega 400ms var(--curva) 900ms backwards;
+}
+
+.passos {
+  display: grid;
+  gap: var(--esp-1);
+  margin: 0;
+  padding: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.4;
+  list-style: none;
+  counter-reset: passo;
+}
+
+/* Cada passo com o número numa bolinha Cacau, como as etapas do finalizar. */
+.passos li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--esp-2);
+  align-items: baseline;
+  counter-increment: passo;
+}
+
+.passos li::before {
+  content: counter(passo);
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--cor-cacau);
+  color: var(--cor-creme);
+  font-size: 0.8em;
+  font-weight: 800;
+  line-height: 1;
+  translate: 0 -0.1em;
+}
+
+/* As setas, desenhadas como as do carrossel, não quebram de linha. */
+.setas {
+  display: inline-flex;
+  gap: 2px;
+  white-space: nowrap;
+  vertical-align: -0.1em;
+}
+
+.seta {
+  width: 0.95em;
+  height: 0.95em;
+  fill: var(--cor-cacau);
+}
+
+/* Com mouse, "Clique"; no toque, "Toque". */
+.clique {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toque {
+    display: none;
+  }
+
+  .clique {
+    display: inline;
+  }
+}
+
+/*
+ * No celular, o carrossel de sabores fica no pé da tela: o toast vai para o
+ * alto, logo abaixo do cabeçalho e centralizado, por cima do título (decisão de
+ * Lisboa em 2026-12-04), menor e entrando de cima.
+ */
+@media (max-width: 599px) {
+  .toast {
+    top: calc(var(--altura-cabecalho) + var(--esp-2));
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: min(340px, calc(100vw - 2 * var(--esp-3)));
+    margin-inline: auto;
+    padding: var(--esp-3) var(--esp-1) var(--esp-3) var(--esp-3);
+    border-width: 1.5px;
+    animation-name: toast-chega-de-cima;
+  }
+
+  .passos {
+    font-size: var(--fs-small);
+    line-height: 1.35;
+  }
+}
+
+@keyframes toast-chega-de-cima {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+/*
+ * O X numa bolinha: moldura Cacau fina com um anel de respiro em Creme claro
+ * por dentro, sobre Baunilha. Ao passar o mouse, a bolinha se enche de Cacau e
+ * o X fica claro, girando um quarto de volta. A área de toque continua com 44px.
+ */
+.fechar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: calc(-1 * var(--esp-2)) 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--cor-cacau);
+  cursor: var(--cursor-clique, pointer);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bolinha {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--cor-cacau);
+  border-radius: 50%;
+  background: var(--cor-baunilha);
+  box-shadow:
+    inset 0 0 0 2px var(--cor-creme),
+    0 2px 6px rgba(74, 52, 38, 0.14);
+  transition:
+    background-color var(--dur-media) var(--curva),
+    color var(--dur-media) var(--curva),
+    transform var(--dur-media) var(--curva);
+}
+
+.fechar svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  transition: transform var(--dur-media) var(--curva);
+}
+
+.fechar:hover .bolinha {
+  background: var(--cor-cacau);
+  color: var(--cor-creme);
+}
+
+.fechar:hover svg {
+  transform: rotate(90deg);
+}
+
+.fechar:active .bolinha {
+  transform: scale(0.92);
+}
+
+.fechar:focus-visible {
+  outline: none;
+}
+
+.fechar:focus-visible .bolinha {
+  outline: 2px solid var(--cor-cobre);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fechar:hover svg,
+  .fechar:active .bolinha {
+    transform: none;
+  }
+}
+
+/* A barra do tempo, embaixo, encolhe em 10 segundos (o mesmo atraso da entrada). */
+.tempo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: var(--cor-laranja);
+  transform-origin: left;
+  animation: toast-tempo 10000ms linear 900ms both;
+}
+
+/* Com o mouse em cima, o tempo para, para dar para ler com calma. */
+.toast:hover .tempo {
+  animation-play-state: paused;
+}
+
+@keyframes toast-chega {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes toast-tempo {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Com menos movimento: só aparece, sem subir. A barra continua contando. */
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

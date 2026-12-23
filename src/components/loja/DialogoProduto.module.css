@@ -1,0 +1,192 @@
+/* Diálogo de produto: specs/design.md, seção 9. Tela cheia no celular. */
+.dialogo {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+  overflow-y: auto;
+}
+
+.dialogo::backdrop {
+  background: rgb(74 52 38 / 0.6);
+}
+
+.dialogo[open] {
+  animation: crescer var(--dur-media) var(--curva);
+}
+
+@keyframes crescer {
+  from {
+    transform: scale(0.98);
+    opacity: 0;
+  }
+}
+
+.caixa {
+  position: relative;
+  display: grid;
+  gap: var(--esp-5);
+  padding: var(--esp-4);
+}
+
+.fechar {
+  position: absolute;
+  top: var(--esp-3);
+  right: var(--esp-3);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--borda);
+  border-radius: 50%;
+  background: var(--cor-creme);
+  color: inherit;
+  cursor: var(--cursor-clique);
+}
+
+.galeria {
+  display: grid;
+  gap: var(--esp-3);
+  align-content: start;
+}
+
+.foto {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--raio-sm);
+}
+
+.semFoto {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--esp-2);
+  border: 1px dashed var(--cor-kraft);
+  background: var(--cor-kraft-claro);
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.semFoto svg {
+  width: 56px;
+  height: 56px;
+}
+
+.miniaturas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.miniatura {
+  display: block;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--raio-sm);
+  background: none;
+  cursor: var(--cursor-clique);
+  opacity: 0.7;
+}
+
+.miniatura img {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* A foto em uso tem borda e fica mais forte: não depende só da cor. */
+.miniatura[aria-current='true'] {
+  border-color: var(--cor-cacau);
+  opacity: 1;
+}
+
+.info {
+  display: grid;
+  gap: var(--esp-4);
+  align-content: start;
+  justify-items: start;
+}
+
+.nome {
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  line-height: 1.15;
+}
+
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.descricao {
+  color: var(--cor-cacau-suave);
+}
+
+.bloco {
+  display: grid;
+  gap: var(--esp-2);
+  width: 100%;
+  padding-top: var(--esp-4);
+  border-top: var(--borda);
+}
+
+.lista {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.lista li {
+  padding-left: var(--esp-4);
+  text-indent: calc(var(--esp-4) * -1);
+}
+
+.lista li::before {
+  content: '· ';
+  font-weight: 800;
+}
+
+@media (min-width: 600px) {
+  .dialogo {
+    width: min(100vw - 2 * var(--margem), 960px);
+    height: auto;
+    max-height: calc(100dvh - 2 * var(--esp-6));
+    margin: auto;
+    border-radius: var(--raio-md);
+    box-shadow: var(--sombra-2);
+  }
+
+  .caixa {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--esp-7);
+    padding: var(--esp-6);
+  }
+
+  .info {
+    padding-right: var(--esp-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialogo[open] {
+    animation: none;
+  }
+}
+
+/* A logo do WhatsApp ao lado do texto, no tamanho do ícone dos botões. */
+.whatsapp svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}

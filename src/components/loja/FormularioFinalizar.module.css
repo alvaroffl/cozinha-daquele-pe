@@ -1,0 +1,382 @@
+/* Formulários: specs/design.md, seção 9. */
+
+.formulario {
+  display: grid;
+  gap: var(--esp-6);
+  align-items: start;
+}
+
+.blocos {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.bloco,
+.resumo,
+.conferido {
+  display: grid;
+  gap: var(--esp-4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--esp-5);
+  border: var(--borda);
+  border-radius: var(--raio-md);
+  background: var(--cor-creme);
+}
+
+.bloco legend,
+.resumo h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* A legenda fica dentro do bloco, não em cima da borda. */
+.bloco legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--esp-2);
+}
+
+.passo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cor-cacau);
+  color: var(--cor-baunilha);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-small);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.campo {
+  display: grid;
+  gap: var(--esp-1);
+  align-content: start;
+  min-width: 0;
+}
+
+.campo label {
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.campo input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1.5px solid var(--cor-cacau-suave);
+  border-radius: var(--raio-sm);
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+  font: inherit;
+}
+
+.campo input[aria-invalid='true'] {
+  border-color: var(--cor-cereja);
+  border-width: 2px;
+}
+
+.ajuda {
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+}
+
+/* O erro tem cor, sinal e texto: não depende só da cor. */
+.erro,
+.falha {
+  color: var(--cor-cereja);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.erro::before,
+.falha::before {
+  content: '! ';
+}
+
+.dupla,
+.ruaNumero,
+.cidadeUf {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.curto {
+  max-width: 12rem;
+}
+
+.avisoCep {
+  min-height: 1.5em;
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+}
+
+.nota,
+.aviso {
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+}
+
+.linhas {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.linhas li,
+.linhaResumo,
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-4);
+}
+
+.linhas strong {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.linhaResumo {
+  padding-top: var(--esp-3);
+  border-top: var(--borda);
+  color: var(--cor-cacau-suave);
+}
+
+.total {
+  font-size: 1.25rem;
+}
+
+/* Formas de entrega: cartões de escolha única. */
+.entregas {
+  display: grid;
+  gap: var(--esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.entregas legend {
+  margin-bottom: var(--esp-2);
+  padding: 0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.entrega {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 56px;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1.5px solid var(--cor-kraft);
+  border-radius: var(--raio-sm);
+  cursor: var(--cursor-clique);
+}
+
+.entrega:has(input:checked) {
+  border-color: var(--cor-cacau);
+  box-shadow: 0 0 0 1px var(--cor-cacau);
+}
+
+.entrega input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cor-cacau);
+}
+
+.entrega span {
+  display: grid;
+}
+
+.entrega small {
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+}
+
+.entrega strong {
+  white-space: nowrap;
+}
+
+.total strong {
+  font-weight: 800;
+}
+
+/* Cupom de desconto: campo com botão ao lado, ou o aviso de cupom aplicado. */
+.cupom {
+  display: grid;
+  gap: var(--esp-2);
+  padding-top: var(--esp-3);
+  border-top: var(--borda);
+}
+
+.cupom label {
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.cupomLinha {
+  display: flex;
+  gap: var(--esp-2);
+}
+
+.cupomLinha input {
+  flex: 1;
+  /* Sem a largura natural do campo, que empurrava o botão para fora do cartão no celular. */
+  width: 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1.5px solid var(--cor-cacau-suave);
+  border-radius: var(--raio-sm);
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+  font: inherit;
+  text-transform: uppercase;
+}
+
+.cupomLinha input[aria-invalid='true'] {
+  border-color: var(--cor-cereja);
+  border-width: 2px;
+}
+
+.cupomAplicar {
+  composes: botao secundario from '../ui/Botao.module.css';
+  flex: none;
+  background: transparent;
+  font-family: inherit;
+  cursor: var(--cursor-clique);
+}
+
+.cupomAplicar:disabled {
+  cursor: progress;
+}
+
+.cupomAplicado {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-3);
+  border: 1.5px solid var(--cor-alecrim-escuro);
+  border-radius: var(--raio-sm);
+  background: var(--cor-creme);
+  font-size: var(--fs-small);
+}
+
+.cupomRemover {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--esp-2);
+  border: 0;
+  background: none;
+  color: var(--cor-cacau);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: var(--cursor-clique);
+}
+
+/* Aceite das políticas: a linha toda é clicável. */
+.aceite {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.aceite label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  min-height: 48px;
+  padding-block: var(--esp-2);
+  font-size: var(--fs-small);
+  cursor: var(--cursor-clique);
+}
+
+.aceite input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--cor-cacau);
+}
+
+.enviar {
+  composes: botao primario total from '../ui/Botao.module.css';
+  font-family: inherit;
+  cursor: var(--cursor-clique);
+}
+
+.enviar:disabled {
+  cursor: progress;
+}
+
+.vazia {
+  display: grid;
+  gap: var(--esp-5);
+  justify-items: start;
+}
+
+.conferido {
+  max-width: var(--largura-texto);
+}
+
+.conferido h2 {
+  font-size: var(--fs-h2);
+}
+
+.acoes {
+  display: grid;
+  gap: var(--esp-4);
+  justify-items: start;
+  margin-top: var(--esp-2);
+}
+
+@media (min-width: 600px) {
+  .bloco,
+  .resumo,
+  .conferido {
+    padding: var(--esp-6);
+  }
+
+  .dupla {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ruaNumero {
+    grid-template-columns: 1fr 8rem;
+  }
+
+  .cidadeUf {
+    grid-template-columns: 1fr 6rem;
+  }
+
+  .acoes {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .formulario {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  /* O resumo acompanha a rolagem, com o total sempre à vista. */
+  .resumo {
+    position: sticky;
+    top: calc(var(--altura-cabecalho) + var(--esp-5));
+  }
+}

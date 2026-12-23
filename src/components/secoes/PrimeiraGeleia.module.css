@@ -1,0 +1,215 @@
+.secao {
+  position: relative;
+  /* Espaço para a geleia que goteja da borda de cima. */
+  padding-block: calc(var(--esp-secao) + 110px) var(--esp-secao);
+  background: var(--cor-creme);
+}
+
+.grade {
+  display: grid;
+  /* Empilhado, a plaquinha fica no meio entre o quadro e o filete da compra. */
+  gap: var(--esp-6);
+  align-items: center;
+}
+
+/* O quadro: arame e prego, moldura dourada, filete, passe-partout e plaquinha. */
+
+.quadro {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 440px);
+  margin: 0;
+  padding-top: 34px;
+}
+
+.arame {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 34px;
+  overflow: visible;
+}
+
+.arame path {
+  fill: none;
+  stroke: var(--cor-cacau-suave);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.prego {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cor-cacau);
+  translate: -50% 0;
+}
+
+/*
+ * As quatro bordas em tons diferentes se encontram em meia-esquadria, como
+ * numa moldura de madeira: luz em cima e à esquerda, sombra embaixo e à direita.
+ */
+.moldura {
+  padding: 5px;
+  border: clamp(14px, 3.2vw, 22px) solid;
+  border-color: var(--cor-ouro-claro) var(--cor-ouro-escuro) var(--cor-ouro-escuro) var(--cor-ouro-claro);
+  border-radius: 3px;
+  background: var(--cor-ouro);
+  box-shadow: var(--sombra-2);
+}
+
+/* O filete inverte a luz, como um friso entalhado. */
+.filete {
+  border: 3px solid;
+  border-color: var(--cor-ouro-escuro) var(--cor-ouro-claro) var(--cor-ouro-claro) var(--cor-ouro-escuro);
+}
+
+.passe {
+  padding: clamp(14px, 3.4vw, 26px);
+  background: var(--cor-baunilha);
+  box-shadow:
+    inset 0 0 0 1px var(--cor-kraft),
+    inset 0 3px 8px rgb(74 52 38 / 0.16);
+}
+
+.imagem {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--cor-cacau-suave);
+}
+
+/* Plaquinha de galeria, em metal dourado, com dois parafusos. */
+.plaquinha {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--esp-2) var(--esp-6);
+  border: 1px solid var(--cor-ouro-escuro);
+  border-radius: 3px;
+  background: var(--cor-ouro-claro);
+  color: var(--cor-cacau);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.plaquinha::before,
+.plaquinha::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cor-ouro-escuro);
+  translate: 0 -50%;
+}
+
+.plaquinha::before {
+  left: 10px;
+}
+
+.plaquinha::after {
+  right: 10px;
+}
+
+/* A descrição ao lado: a história em cima e a compra embaixo. */
+
+.texto {
+  display: grid;
+  /* A plaquinha fica no meio: 32px até o quadro (gap da grade) e 32px até o filete. */
+  gap: var(--esp-6);
+  align-content: start;
+  justify-items: center;
+  max-width: 36rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.produto {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: center;
+  width: 100%;
+  padding-top: var(--esp-5);
+  border-top: var(--borda);
+}
+
+.descricao {
+  color: var(--cor-cacau-suave);
+}
+
+.produto > :global(div):first-of-type {
+  width: 100%;
+  max-width: 24rem;
+}
+
+.botoes {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: center;
+  width: 100%;
+  margin-top: var(--esp-2);
+}
+
+.linkDeTexto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+@media (min-width: 600px) {
+  .botoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esp-5);
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .secao {
+    padding-top: calc(var(--esp-secao) + 150px);
+  }
+
+  .grade {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--esp-9);
+  }
+}
+
+/* Mancha no canto de baixo, à direita, escorrendo sobre a emenda com a seção seguinte. */
+.mancha {
+  right: -54px;
+  /* Pinga só até o respiro da seção de baixo, para não cobrir o título dela. */
+  bottom: calc(var(--esp-secao) * -1);
+  z-index: 2;
+  width: 120px;
+  --inclinacao: 8deg;
+}
+
+@media (min-width: 1024px) {
+  .mancha {
+    right: -70px;
+    width: min(18vw, 210px);
+  }
+}
+
+/* A logo do WhatsApp ao lado do texto, no tamanho do ícone dos botões. */
+.linkDeTexto svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}

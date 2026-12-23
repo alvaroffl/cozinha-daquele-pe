@@ -1,0 +1,264 @@
+/* Painel à direita no desktop, tela cheia no celular (specs/design.md, seção 9). */
+.sacola {
+  width: min(100vw, 420px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+  box-shadow: var(--sombra-2);
+  /* Quem rola é a lista de itens, nunca o painel inteiro. */
+  overflow: hidden;
+}
+
+.sacola::backdrop {
+  background: rgb(74 52 38 / 0.6);
+}
+
+.sacola[open] {
+  animation: entrar var(--dur-media) var(--curva);
+}
+
+@keyframes entrar {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+.painel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--esp-4) var(--esp-5);
+  border-bottom: var(--borda);
+}
+
+.titulo {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+
+.fechar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: var(--cursor-clique);
+}
+
+.vazia {
+  display: grid;
+  gap: var(--esp-5);
+  align-content: center;
+  justify-items: center;
+  padding: var(--esp-7) var(--esp-5);
+  text-align: center;
+}
+
+.itens {
+  /*
+   * Prende dentro da lista os textos só para leitor de tela (posição absoluta):
+   * soltos, eles esticavam o painel e dava para rolar até uma tela em branco.
+   */
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: var(--esp-5);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: var(--esp-4);
+  padding-block: var(--esp-5);
+  border-bottom: var(--borda);
+}
+
+.foto {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--raio-sm);
+  object-fit: cover;
+}
+
+.semFoto {
+  display: grid;
+  place-items: center;
+  background: var(--cor-kraft-claro);
+  color: var(--cor-cacau-suave);
+}
+
+.dados {
+  display: grid;
+  gap: var(--esp-1);
+  align-content: start;
+}
+
+.nome {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tamanho {
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+}
+
+.limite {
+  color: var(--cor-cobre);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.quantidade {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-top: var(--esp-2);
+}
+
+.passo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--cor-cacau-suave);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: var(--cursor-clique);
+}
+
+.passo:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.remover {
+  min-height: 44px;
+  padding: 0 var(--esp-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--cor-canela);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: var(--cursor-clique);
+}
+
+.numero {
+  min-width: 2ch;
+  font-weight: 800;
+  text-align: center;
+}
+
+.preco {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.base {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-5);
+  border-top: var(--borda);
+  background: var(--cor-creme);
+}
+
+.subtotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 1.25rem;
+}
+
+.subtotal strong {
+  font-weight: 800;
+}
+
+.nota {
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+}
+
+.principal {
+  composes: botao primario total from '../ui/Botao.module.css';
+}
+
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.whatsapp svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sacola[open] {
+    animation: none;
+  }
+}
+
+/* Telas estreitas: o preço desce para baixo da quantidade, sem sair da tela. */
+@media (max-width: 399px) {
+  .item {
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: var(--esp-3);
+    row-gap: var(--esp-2);
+  }
+
+  .foto {
+    width: 56px;
+    height: 56px;
+  }
+
+  .preco {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+/* Celular deitado: não cabe lista e rodapé fixos, então o painel rola inteiro. */
+@media (max-height: 520px) {
+  .sacola {
+    overflow-y: auto;
+  }
+
+  .painel {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .itens {
+    overflow: visible;
+  }
+}

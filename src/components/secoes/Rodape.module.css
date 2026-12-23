@@ -1,0 +1,113 @@
+/* Sobre Café com leite, todo texto é Cacau e o foco também. */
+.rodape {
+  padding-block: var(--esp-8);
+  background: var(--cor-cafe-com-leite);
+  color: var(--cor-cacau);
+}
+
+.rodape a {
+  text-decoration-color: var(--cor-cacau);
+}
+
+.rodape :focus-visible {
+  outline-color: var(--cor-cacau);
+}
+
+.grade {
+  display: grid;
+  gap: var(--esp-7);
+}
+
+.marca {
+  display: grid;
+  gap: var(--esp-4);
+  justify-items: start;
+}
+
+.frase {
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lista {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.lista a {
+  display: inline-block;
+  padding-block: var(--esp-3);
+  font-weight: 600;
+}
+
+/* WhatsApp e Instagram: só as logos, em círculos, como o botão do cabeçalho. */
+.redes {
+  display: flex;
+  gap: var(--esp-4);
+}
+
+.whatsapp,
+.instagram {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--cor-creme);
+  transition:
+    background-color var(--dur-rapida) var(--curva),
+    translate var(--dur-rapida) var(--curva);
+}
+
+.whatsapp svg,
+.instagram svg {
+  width: 26px;
+  height: 26px;
+}
+
+.whatsapp {
+  background: var(--cor-alecrim);
+}
+
+.instagram {
+  background: var(--cor-cacau);
+}
+
+@media (hover: hover) {
+  .whatsapp:hover {
+    background: var(--cor-alecrim-escuro);
+    translate: 0 -1px;
+  }
+
+  .instagram:hover {
+    background: var(--cor-cacau-escuro);
+    translate: 0 -1px;
+  }
+}
+
+@media (min-width: 600px) {
+  .grade {
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* O e-mail com área de toque cheia, como os outros links do rodapé. */
+.vendedora a {
+  display: inline-block;
+  padding-block: var(--esp-3);
+}
+
+/* Identificação da vendedora: texto pequeno, sempre Cacau sobre Café com leite. */
+.vendedora {
+  margin-top: var(--esp-6);
+  padding-top: var(--esp-5);
+  border-top: var(--filete);
+  font-size: var(--fs-small);
+  font-style: normal;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

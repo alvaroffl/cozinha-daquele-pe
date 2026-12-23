@@ -1,0 +1,34 @@
+/*
+ * A caixa tem a proporção do pote desenhado (360 x 440). A tela do 3D passa
+ * dela em cima (30%) e embaixo (12%), como a câmera de Pote3D.tsx espera, e um
+ * pouco dos lados, para o giro não cortar o pote.
+ */
+.caixa {
+  position: relative;
+  width: min(62vw, 300px);
+  aspect-ratio: 360 / 440;
+  /* O alto da caixa é folga para a tampa sair, o que não acontece na vitrine. */
+  margin: -18% auto -2%;
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--raio-lg);
+}
+
+.tela {
+  position: absolute;
+  top: -30%;
+  right: -30%;
+  bottom: -12%;
+  left: -30%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms var(--curva);
+}
+
+.pronta {
+  opacity: 1;
+}

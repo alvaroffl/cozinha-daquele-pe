@@ -1,0 +1,63 @@
+/*
+ * A caixa do pote tem sempre a proporção 360 x 440, mesmo vazia, para nada
+ * pular quando o 3D chega.
+ */
+.pilha {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 360 / 440;
+}
+
+/* Plano B: a foto do produto, abaixo da altura onde ficaria a tampa. */
+.foto {
+  position: absolute;
+  top: 30%;
+  left: 9%;
+  width: 82%;
+  height: auto;
+  border-radius: var(--raio-lg);
+}
+
+/*
+ * A tela do 3D passa da caixa do pote. Com a cena parada, só o bastante para o
+ * giro da troca de sabor. Quando a rolagem começa (.aberta), cresce dos lados,
+ * para a tampa sair girando sem ser cortada, e embaixo até passar do fim da
+ * abertura (que corta o resto), para a geleia escorrer direto até a história. A
+ * sobra de cima é a que a câmera de Pote3D.tsx espera: mudou aqui, muda lá. A
+ * largura pode mudar à vontade, porque a câmera mantém a escala.
+ */
+.tela {
+  position: absolute;
+  top: -30%;
+  /* Parado, só o espaço do pote: desenhar menos pixels deixa a abertura leve. */
+  right: -30%;
+  bottom: -12%;
+  left: -30%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms var(--curva);
+}
+
+.pronta {
+  opacity: 1;
+}
+
+/*
+ * A tela cresce e encolhe no meio da rolagem, e o 3D só se reajusta no quadro
+ * seguinte. Com o desenho preso ao centro (o pote está no centro), esse quadro
+ * mostra o pote no lugar certo, só com as laterais cortadas ou sobrando.
+ */
+.tela canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* Começou a cena: a tela cresce para a tampa sair e a geleia descer. */
+.aberta {
+  right: -120%;
+  bottom: -100vh;
+  left: -120%;
+}

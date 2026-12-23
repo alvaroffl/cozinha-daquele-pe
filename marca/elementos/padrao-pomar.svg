@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <!-- Padrão pomar (desktop): ladrilho de 320 x 320 que se repete sem emenda.
+       Folhas e frutos no traço do logo. No site, usar como máscara CSS para colorir
+       (Cacau a 8% na primeira tela, Canela a 12% na chamada final). -->
+  <defs>
+    <path id="folha" d="M0 0C6.4-6.1 17.1-6.1 24 0C17.1 6.1 6.4 6.1 0 0ZM3.2 0H20.8"/>
+  </defs>
+  <g fill="none" stroke="#4A3426" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Galho com dois frutos -->
+    <g transform="translate(40 116) rotate(-16)">
+      <path d="M0 0C24-4 52-6 92-16" stroke-width="2"/>
+      <path d="M38-5C40-14 44-22 50-29" stroke-width="2"/>
+      <path d="M26-4C27 1 28 6 28 10"/>
+      <path d="M64-9C66-3 67 2 67 8"/>
+      <use href="#folha" transform="translate(92 -16) rotate(-14)"/>
+      <use href="#folha" transform="translate(50 -29) rotate(-64)"/>
+      <use href="#folha" transform="translate(14 -2) rotate(-122)"/>
+      <use href="#folha" transform="translate(80 -13) rotate(48)"/>
+      <g fill="#4A3426" stroke="none">
+        <circle cx="28" cy="15.5" r="5.5"/>
+        <circle cx="67" cy="13" r="5"/>
+      </g>
+    </g>
+    <!-- Fruto com folha -->
+    <g transform="translate(236 74) rotate(10)">
+      <path d="M0-7C0-14 2-20 6-26"/>
+      <use href="#folha" transform="translate(4 -20) rotate(-24)"/>
+      <circle cx="0" cy="0" r="7" fill="#4A3426" stroke="none"/>
+    </g>
+    <!-- Folha solta -->
+    <g transform="translate(150 196) rotate(-48)">
+      <path d="M-6 0H0"/>
+      <use href="#folha"/>
+    </g>
+    <!-- Trio de frutos -->
+    <g transform="translate(54 250) rotate(4)">
+      <path d="M0 0C14-4 30-4 46 2" stroke-width="2"/>
+      <path d="M10-2V9M22-3V11M34-1V9"/>
+      <use href="#folha" transform="translate(46 2) rotate(-22)"/>
+      <use href="#folha" transform="translate(0 0) rotate(-158)"/>
+      <g fill="#4A3426" stroke="none">
+        <circle cx="10" cy="13.5" r="4.5"/>
+        <circle cx="22" cy="16" r="5.2"/>
+        <circle cx="34" cy="13.5" r="4.5"/>
+      </g>
+    </g>
+    <!-- Galho espelhado com um fruto -->
+    <g transform="translate(286 236) scale(-1 1) rotate(-8)">
+      <path d="M0 0C20-3 44-4 70-12" stroke-width="2"/>
+      <path d="M16-2C17 3 18 7 18 11"/>
+      <use href="#folha" transform="translate(70 -12) rotate(-14)"/>
+      <use href="#folha" transform="translate(32 -4) rotate(-68)"/>
+      <use href="#folha" transform="translate(50 -7) rotate(60)"/>
+      <circle cx="18" cy="16" r="5" fill="#4A3426" stroke="none"/>
+    </g>
+    <!-- Folhas pequenas de preenchimento -->
+    <use href="#folha" transform="translate(176 40) rotate(28)"/>
+    <use href="#folha" transform="translate(286 150) rotate(-104)"/>
+    <!-- Fruto pequeno com folha -->
+    <g transform="translate(176 296) rotate(-28)">
+      <path d="M0-5C0-11 1-16 4-20"/>
+      <use href="#folha" transform="translate(3 -16) rotate(-150)"/>
+      <circle cx="0" cy="0" r="5" fill="#4A3426" stroke="none"/>
+    </g>
+  </g>
+</svg>

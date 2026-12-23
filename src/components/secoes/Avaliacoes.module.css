@@ -1,0 +1,532 @@
+/*
+ * Avaliações no rodapé (Café com leite): texto sempre Cacau. Os balões e a
+ * janela do formulário são Creme claro.
+ */
+.avaliacoes {
+  display: grid;
+  gap: var(--esp-5);
+  margin-top: var(--esp-7);
+  padding-top: var(--esp-6);
+  border-top: var(--filete);
+}
+
+.topo {
+  display: grid;
+  gap: var(--esp-4);
+  justify-items: start;
+}
+
+.cabeca {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.titulo {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+
+.media {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+  font-size: var(--fs-small);
+}
+
+.media strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.estrelas {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--cor-cacau);
+}
+
+.estrelas svg {
+  display: block;
+}
+
+/* Botão "Avaliar": contorno Cacau, fica café ao passar o mouse. */
+.avaliar,
+.verMais {
+  min-height: 44px;
+  padding: var(--esp-2) var(--esp-5);
+  border: 1.5px solid var(--cor-cacau);
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--cor-cacau);
+  font: inherit;
+  font-weight: 700;
+  transition:
+    background-color var(--dur-rapida) var(--curva),
+    color var(--dur-rapida) var(--curva);
+}
+
+.avaliar {
+  background: var(--cor-cacau);
+  color: var(--cor-baunilha);
+}
+
+.verMais {
+  justify-self: center;
+}
+
+@media (hover: hover) {
+  .avaliar:hover {
+    background: var(--cor-cacau-escuro);
+  }
+
+  .verMais:hover {
+    background: var(--cor-cacau);
+    color: var(--cor-baunilha);
+  }
+}
+
+/* Os balões. */
+.lista {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.balao {
+  position: relative;
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-4) var(--esp-5);
+  border-radius: var(--raio-md);
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+  overflow-wrap: anywhere;
+}
+
+/* A pontinha do balão. */
+.balao::after {
+  content: '';
+  position: absolute;
+  left: 28px;
+  bottom: -9px;
+  width: 18px;
+  height: 18px;
+  background: var(--cor-creme);
+  transform: rotate(45deg);
+  border-radius: 0 0 4px 0;
+}
+
+.linhaDoBalao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+}
+
+.nome {
+  font-weight: 800;
+}
+
+.frasesDoBalao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-1);
+}
+
+.frasesDoBalao li {
+  padding: 2px var(--esp-3);
+  border: var(--borda);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-baunilha);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.comentario {
+  font-size: var(--fs-body);
+  white-space: pre-line;
+}
+
+.data {
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+}
+
+/* Sem avaliações: o lugar onde elas vão aparecer. */
+.vazio {
+  max-width: 28rem;
+}
+
+/* A foto no balão: quadrada e pequena, para o balão não crescer demais. */
+.foto {
+  justify-self: start;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  overflow: hidden;
+  border: var(--borda);
+  border-radius: var(--raio-sm);
+  background: var(--cor-baunilha);
+}
+
+.foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ampliada {
+  max-width: min(100vw - 2 * var(--esp-4), 720px);
+  max-height: calc(100dvh - 2 * var(--esp-4));
+  margin: auto;
+  padding: var(--esp-2);
+  border: 0;
+  border-radius: var(--raio-md);
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+}
+
+.ampliada::backdrop {
+  background: rgb(74 52 38 / 0.6);
+}
+
+.ampliada img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 2 * var(--esp-5));
+  border-radius: var(--raio-sm);
+}
+
+@media (min-width: 600px) {
+  .topo {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (min-width: 768px) {
+  .lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A janela do formulário: tela cheia no celular, caixa no computador. */
+.janela {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.janela::backdrop {
+  background: rgb(74 52 38 / 0.6);
+}
+
+.janela[open] {
+  animation: crescer var(--dur-media) var(--curva);
+}
+
+@keyframes crescer {
+  from {
+    transform: scale(0.98);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .janela[open] {
+    animation: none;
+  }
+}
+
+@media (min-width: 600px) {
+  .janela {
+    width: min(100vw - 2 * var(--margem), 560px);
+    height: auto;
+    max-height: calc(100dvh - 2 * var(--esp-5));
+    margin: auto;
+    border-radius: var(--raio-md);
+    box-shadow: var(--sombra-2);
+  }
+}
+
+.caixa {
+  position: relative;
+  padding: var(--esp-5) var(--esp-4) var(--esp-7);
+}
+
+@media (min-width: 600px) {
+  .caixa {
+    padding: var(--esp-6);
+  }
+}
+
+.fechar {
+  position: absolute;
+  top: var(--esp-3);
+  right: var(--esp-3);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: var(--borda);
+  border-radius: 50%;
+  background: var(--cor-creme);
+  color: inherit;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.formulario,
+.obrigada {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+.formulario h2,
+.obrigada h2 {
+  padding-right: 52px;
+  font-size: var(--fs-h3);
+}
+
+.grupo {
+  display: grid;
+  gap: var(--esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo legend,
+.campo > label,
+.rotulo {
+  margin-bottom: var(--esp-1);
+  padding: 0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+/* As estrelas da nota: cada uma é um botão de opção com 48px de toque. */
+.escolhaDeEstrelas {
+  display: flex;
+  gap: var(--esp-1);
+}
+
+.estrela {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--raio-sm);
+  color: var(--cor-cacau);
+  cursor: var(--cursor-clique);
+}
+
+.estrela input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.estrela svg {
+  width: 36px;
+  height: 36px;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transition: fill var(--dur-rapida) var(--curva), scale var(--dur-rapida) var(--curva);
+}
+
+.estrela[data-cheia='true'] svg {
+  fill: var(--cor-mel);
+}
+
+.estrela:has(input:focus-visible) {
+  outline: 3px solid var(--cor-canela);
+  outline-offset: 1px;
+}
+
+.estrela:active svg {
+  scale: 0.9;
+}
+
+.nomeDaNota {
+  min-height: 1.5em;
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+/* Frases prontas: pílulas que se marcam e desmarcam. */
+.frases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.frase {
+  min-height: 44px;
+  padding: var(--esp-2) var(--esp-4);
+  border: 1.5px solid var(--cor-kraft);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  transition:
+    background-color var(--dur-rapida) var(--curva),
+    border-color var(--dur-rapida) var(--curva),
+    color var(--dur-rapida) var(--curva);
+}
+
+/* Marcada: cor e o sinal de visto, não só a cor. */
+.frase[aria-pressed='true'] {
+  border-color: var(--cor-cacau);
+  background: var(--cor-cacau);
+  color: var(--cor-baunilha);
+}
+
+.frase[aria-pressed='true']::before {
+  content: '✓ ';
+}
+
+@media (hover: hover) {
+  .frase:hover {
+    border-color: var(--cor-cacau);
+  }
+}
+
+.campo {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.campo input:not([type='file']),
+.campo textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1.5px solid var(--cor-cacau-suave);
+  border-radius: var(--raio-sm);
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+  /* 16px ou mais: o iPhone não dá zoom ao tocar no campo. */
+  font: inherit;
+  font-size: max(1rem, 16px);
+  resize: vertical;
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--cor-cereja);
+  border-width: 2px;
+}
+
+.ajuda {
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+}
+
+.erro {
+  color: var(--cor-cereja);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.erro::before {
+  content: '! ';
+}
+
+/* Foto: o campo de arquivo fica escondido e o rótulo vira o botão. */
+.linhaDaFoto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.previa {
+  width: 88px;
+  height: 88px;
+  border: var(--borda);
+  border-radius: var(--raio-sm);
+  object-fit: cover;
+}
+
+.escolherFoto,
+.tirarFoto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 44px;
+  padding: var(--esp-2) var(--esp-4);
+  border: 1.5px solid var(--cor-cacau);
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--cor-cacau);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  cursor: var(--cursor-clique);
+}
+
+.tirarFoto {
+  border-color: transparent;
+  text-decoration: underline;
+}
+
+.escolherFoto:has(input:focus-visible) {
+  outline: 3px solid var(--cor-canela);
+  outline-offset: 3px;
+}
+
+.escolherFoto svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+/* O campo-armadilha fica fora da tela e longe do leitor de tela. */
+.escondido {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.enviar {
+  composes: botao primario total from '../ui/Botao.module.css';
+  font-family: inherit;
+}
+
+.enviar:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}

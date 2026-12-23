@@ -1,0 +1,61 @@
+/*
+ * A caixa ocupa o pote e passa dos lados dele: cada ingrediente tem um lugar
+ * fixo, em porcentagem da caixa. Os desenhos usam a cor da geleia e "vazam"
+ * na cor do fundo da página.
+ */
+.volta {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --vazado: var(--cor-baunilha);
+}
+
+.volta .ingrediente {
+  color: var(--cor-ingrediente);
+  /* Parados: nada de boiar com a rolagem, só o ângulo de cada um. */
+  --viagem: 0px;
+  --giro: 0deg;
+  opacity: 0.85;
+  animation: chegar 520ms var(--curva) both;
+}
+
+/* Os de trás, menores e desfocados, dão a profundidade. A faixa do meio da altura fica livre para as setas. */
+.volta .lugar1 { left: -38%; top: 2%; width: 26%; --inclinacao: -18deg; animation-delay: 0ms; }
+.volta .lugar2 { right: -32%; top: -2%; width: 19%; --inclinacao: 24deg; filter: blur(1.5px); opacity: 0.55; animation-delay: 60ms; }
+.volta .lugar3 { left: -54%; top: 30%; width: 17%; --inclinacao: 30deg; filter: blur(2px); opacity: 0.5; animation-delay: 120ms; }
+.volta .lugar4 { right: -44%; top: 22%; width: 26%; --inclinacao: -12deg; animation-delay: 180ms; }
+.volta .lugar5 { left: -28%; top: 76%; width: 22%; --inclinacao: 8deg; animation-delay: 240ms; }
+.volta .lugar6 { right: -24%; top: 78%; width: 18%; --inclinacao: -30deg; animation-delay: 300ms; }
+.volta .lugar7 { left: 2%; top: -6%; width: 11%; --inclinacao: 40deg; filter: blur(1.5px); opacity: 0.5; animation-delay: 360ms; }
+
+@keyframes chegar {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+/* No celular sobra pouco espaço dos lados: ficam só os quatro mais perto do pote. */
+@media (max-width: 599px) {
+  .volta .lugar1 { left: -20%; width: 17%; }
+  .volta .lugar4 { right: -20%; width: 17%; }
+  .volta .lugar5 { left: -10%; width: 16%; }
+  .volta .lugar6 { right: -8%; width: 13%; }
+  .volta .lugar2,
+  .volta .lugar3,
+  .volta .lugar7 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .volta .ingrediente {
+    animation: aparecer 150ms linear both;
+  }
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,26 @@
+.botao {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 44px;
+  padding: 0 var(--esp-4);
+  border: 1.5px solid var(--cor-cacau);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+  font: inherit;
+  font-weight: 800;
+  line-height: 1;
+  cursor: var(--cursor-clique);
+  transition:
+    background-color var(--dur-rapida) var(--curva),
+    color var(--dur-rapida) var(--curva);
+}
+
+@media (hover: hover) {
+  .botao:hover {
+    background: var(--cor-cacau);
+    color: var(--cor-baunilha);
+  }
+}

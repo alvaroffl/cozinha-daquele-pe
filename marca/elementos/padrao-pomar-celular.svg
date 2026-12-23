@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <!-- Padrão pomar (celular): mesmo traço do ladrilho de desktop, com menos elementos.
+       Usar com tamanho menor (por exemplo, 240px) para ficar menor e mais espaçado. -->
+  <defs>
+    <path id="folha" d="M0 0C6.4-6.1 17.1-6.1 24 0C17.1 6.1 6.4 6.1 0 0ZM3.2 0H20.8"/>
+  </defs>
+  <g fill="none" stroke="#4A3426" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Galho com dois frutos -->
+    <g transform="translate(34 112) rotate(-16)">
+      <path d="M0 0C24-4 52-6 92-16" stroke-width="2"/>
+      <path d="M38-5C40-14 44-22 50-29" stroke-width="2"/>
+      <path d="M26-4C27 1 28 6 28 10"/>
+      <path d="M64-9C66-3 67 2 67 8"/>
+      <use href="#folha" transform="translate(92 -16) rotate(-14)"/>
+      <use href="#folha" transform="translate(50 -29) rotate(-64)"/>
+      <use href="#folha" transform="translate(14 -2) rotate(-122)"/>
+      <use href="#folha" transform="translate(80 -13) rotate(48)"/>
+      <g fill="#4A3426" stroke="none">
+        <circle cx="28" cy="15.5" r="5.5"/>
+        <circle cx="67" cy="13" r="5"/>
+      </g>
+    </g>
+    <!-- Fruto com folha -->
+    <g transform="translate(252 92) rotate(10)">
+      <path d="M0-7C0-14 2-20 6-26"/>
+      <use href="#folha" transform="translate(4 -20) rotate(-24)"/>
+      <circle cx="0" cy="0" r="7" fill="#4A3426" stroke="none"/>
+    </g>
+    <!-- Trio de frutos -->
+    <g transform="translate(184 238) rotate(4)">
+      <path d="M0 0C14-4 30-4 46 2" stroke-width="2"/>
+      <path d="M10-2V9M22-3V11M34-1V9"/>
+      <use href="#folha" transform="translate(46 2) rotate(-22)"/>
+      <use href="#folha" transform="translate(0 0) rotate(-158)"/>
+      <g fill="#4A3426" stroke="none">
+        <circle cx="10" cy="13.5" r="4.5"/>
+        <circle cx="22" cy="16" r="5.2"/>
+        <circle cx="34" cy="13.5" r="4.5"/>
+      </g>
+    </g>
+    <!-- Folha solta -->
+    <g transform="translate(64 262) rotate(-40)">
+      <path d="M-6 0H0"/>
+      <use href="#folha"/>
+    </g>
+  </g>
+</svg>

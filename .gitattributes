@@ -1,0 +1,11 @@
+# Texto com fim de linha LF no repositório, em qualquer sistema
+* text=auto eol=lf
+
+# Atalho de internet do Windows
+*.url text eol=crlf
+
+# Imagens
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

@@ -1,0 +1,57 @@
+/*
+ * Os controles ficam por cima da cena: o link do pote, na área dele, e o
+ * carrossel de sabores (setas, bolinhas e contagem), embaixo do pote.
+ */
+.setas {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* O pote inteiro é clicável e abre os detalhes. Nada aparece ao passar o mouse. */
+.pote {
+  position: absolute;
+  /* O alto da caixa é a folga da tampa: não é pote, e tem um botão por perto. */
+  inset: 28% 10% 2%;
+  border-radius: var(--raio-lg);
+  cursor: var(--cursor-clique);
+  pointer-events: auto;
+  /* No toque, arrastar para os lados gira o pote; para cima e para baixo, rola a página. */
+  touch-action: pan-y;
+}
+
+/* Pelo teclado, o foco mostra a área do pote. */
+.pote:focus-visible {
+  outline: 3px solid var(--cor-canela);
+  outline-offset: 3px;
+}
+
+/* O carrossel de sabores, abaixo do pote e de "Nossos destaques". */
+.bolinhas {
+  position: absolute;
+  top: calc(100% + 64px);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--margem));
+  translate: -50% 0;
+  pointer-events: auto;
+}
+
+/* Telas baixas: o carrossel sobe junto com "Nossos destaques" (Abertura.module.css). */
+@media (max-height: 760px) {
+  .bolinhas {
+    top: calc(100% + 38px);
+  }
+}
+
+@media (max-width: 599px) and (max-height: 760px), (orientation: landscape) and (max-height: 500px) {
+  .bolinhas {
+    top: calc(100% + 30px);
+  }
+}
+
+/* Depois que a rolagem começa, o link do pote não recebe clique (o carrossel some sozinho). */
+.setas[data-visiveis='false'] .pote {
+  pointer-events: none;
+}

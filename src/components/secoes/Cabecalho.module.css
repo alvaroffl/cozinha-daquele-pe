@@ -1,0 +1,128 @@
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--altura-cabecalho);
+  border-bottom: var(--borda);
+  background: var(--cor-baunilha);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+  height: 100%;
+}
+
+.logo {
+  flex: none;
+  margin-right: auto;
+}
+
+.logo img {
+  width: auto;
+  height: 72px;
+}
+
+.links a {
+  display: block;
+  padding: var(--esp-3) var(--esp-2);
+  font-weight: 600;
+  text-decoration-color: transparent;
+}
+
+.links a:hover {
+  text-decoration-color: var(--cor-canela);
+}
+
+.menuDesktop {
+  display: none;
+}
+
+.whatsapp {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cor-alecrim);
+  color: var(--cor-creme);
+  transition: background-color var(--dur-rapida) var(--curva);
+}
+
+/* Menu do celular: lista que abre abaixo da barra. */
+.menuCelular summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--cor-cacau);
+  border-radius: 50%;
+  cursor: var(--cursor-clique);
+  list-style: none;
+}
+
+.menuCelular summary::-webkit-details-marker {
+  display: none;
+}
+
+.menuCelular nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: var(--esp-4) var(--margem) var(--esp-6);
+  border-bottom: var(--borda);
+  background: var(--cor-baunilha);
+  box-shadow: var(--sombra-1);
+}
+
+.menuCelular .links a {
+  padding-block: var(--esp-4);
+  font-size: var(--fs-lead);
+}
+
+@media (hover: hover) {
+  .whatsapp:hover {
+    background: var(--cor-alecrim-escuro);
+  }
+}
+
+/*
+ * A partir de 768px os quatro links cabem ao lado do logo e do botão "Pedir",
+ * então ficam sempre à vista. O botão de menu sobra só para telas de celular.
+ */
+@media (min-width: 768px) {
+  .menuDesktop {
+    display: block;
+  }
+
+  .menuDesktop .links {
+    display: flex;
+    gap: var(--esp-1);
+  }
+
+  .menuCelular {
+    display: none;
+  }
+}
+
+/* No tablet em pé, os links ficam um pouco menores para não quebrar em duas linhas. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .menuDesktop .links {
+    gap: 0;
+  }
+
+  .menuDesktop .links a {
+    padding-inline: 6px;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menuDesktop .links {
+    gap: var(--esp-4);
+  }
+}

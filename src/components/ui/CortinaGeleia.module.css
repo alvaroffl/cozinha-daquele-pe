@@ -1,0 +1,62 @@
+.cortina {
+  /* No celular os pingos são mais curtos e em menor número. */
+  --escala: 0.6;
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(240px * var(--escala));
+  filter: url('#geleia');
+  pointer-events: none;
+}
+
+/* A faixa cobre a emenda com a seção de cima, que tem a mesma cor. */
+.faixa {
+  position: absolute;
+  left: -24px;
+  right: -24px;
+  top: -30px;
+  height: 50px;
+  background: var(--cor-geleia);
+}
+
+.pingo {
+  position: absolute;
+  top: 8px;
+  height: calc(var(--altura) * var(--escala));
+  border-radius: 0 0 var(--raio-pilula) var(--raio-pilula);
+  background: var(--cor-geleia);
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  transform: scaleY(calc(0.25 + 0.75 * var(--p, 1)));
+  transition: transform var(--dur-rapida) linear;
+}
+
+.gota {
+  position: absolute;
+  top: calc(var(--topo) * var(--escala) + 14px);
+  border-radius: 50%;
+  background: var(--cor-geleia);
+  translate: -50% 0;
+  transform: scale(var(--p, 1));
+  transition: transform var(--dur-rapida) linear;
+}
+
+@media (max-width: 599px) {
+  .pingo:nth-of-type(even) {
+    display: none;
+  }
+}
+
+@media (min-width: 600px) {
+  .cortina {
+    --escala: 0.8;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cortina {
+    --escala: 1;
+  }
+}

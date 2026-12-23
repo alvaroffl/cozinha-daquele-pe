@@ -1,0 +1,67 @@
+.pagina {
+  display: grid;
+  gap: var(--esp-7);
+  max-width: var(--largura-texto);
+  padding-block: var(--esp-8) var(--esp-secao);
+  overflow-wrap: break-word;
+}
+
+.topo {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.titulo {
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+}
+
+.data {
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+}
+
+.indice {
+  padding: var(--esp-3) var(--esp-5);
+  border: var(--borda);
+  border-radius: var(--raio-md);
+  background: var(--cor-creme);
+}
+
+/* Cada item do índice com área de toque de 44px. */
+.indice a {
+  display: block;
+  padding-block: var(--esp-3);
+  font-weight: 600;
+}
+
+.secao {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.secao h2 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+
+.secao ul {
+  display: grid;
+  gap: var(--esp-2);
+  padding-left: var(--esp-5);
+  list-style: disc;
+}
+
+/* O WhatsApp do contato com a logo na frente do número. */
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  vertical-align: bottom;
+}
+
+.whatsapp svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}

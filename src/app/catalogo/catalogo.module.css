@@ -1,0 +1,120 @@
+.topo {
+  position: relative;
+  padding-block: var(--esp-8) var(--esp-6);
+}
+
+/* Geleia escorrendo do alto, fora do caminho do título. A cena do pote não se repete aqui. */
+.mancha {
+  top: -44px;
+  right: -92px;
+  width: 132px;
+  --inclinacao: 6deg;
+}
+
+.introducao {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: center;
+  max-width: var(--largura-texto);
+  text-align: center;
+}
+
+.titulo {
+  font-size: var(--fs-display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.grupo {
+  position: relative;
+  padding-block: var(--esp-7);
+}
+
+.cabecaDoGrupo {
+  display: grid;
+  gap: var(--esp-2);
+  justify-items: center;
+  margin-bottom: var(--esp-6);
+  text-align: center;
+}
+
+.cabecaDoGrupo h2 {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+}
+
+.cabecaDoGrupo p {
+  max-width: 40rem;
+  color: var(--cor-cacau-suave);
+}
+
+.antepastos {
+  padding-block: var(--esp-secao);
+  background: var(--cor-creme);
+}
+
+/* No celular, menos respiro no alto, para o primeiro pote aparecer logo. */
+@media (max-width: 599px) {
+  .topo {
+    padding-block: var(--esp-6) var(--esp-2);
+  }
+
+  .titulo {
+    font-size: 2.25rem;
+  }
+
+  .introducao :global(.lead) {
+    font-size: var(--fs-body);
+  }
+
+  .grupo {
+    padding-block: var(--esp-6);
+  }
+
+  .cabecaDoGrupo {
+    margin-bottom: var(--esp-5);
+  }
+
+  .antepastos {
+    padding-block: var(--esp-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* A largura acompanha a sobra ao lado do texto, para a geleia nunca passar por trás dele. */
+  .mancha {
+    --largura: min(280px, 47vw - 384px);
+    top: calc(var(--largura) * -0.25);
+    right: 3%;
+    width: var(--largura);
+  }
+}
+
+/* Manchas nas emendas entre os grupos, saindo pela beirada da tela, longe dos cards. */
+.manchaSurpreender {
+  top: -36px;
+  right: -52px;
+  width: 104px;
+  --inclinacao: 14deg;
+}
+
+.manchaAntepastos {
+  top: -44px;
+  left: -56px;
+  width: 112px;
+  --inclinacao: -12deg;
+}
+
+@media (min-width: 1024px) {
+  .manchaSurpreender {
+    top: -70px;
+    right: -70px;
+    width: min(16vw, 200px);
+  }
+
+  .manchaAntepastos {
+    top: -90px;
+    left: -80px;
+    width: min(18vw, 220px);
+  }
+}

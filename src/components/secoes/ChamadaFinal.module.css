@@ -1,0 +1,56 @@
+.secao {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--esp-secao);
+  background: var(--cor-baunilha);
+}
+
+/* Padrão pomar em tom de canela. */
+.secao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cor-laranja);
+  mask: url('/img/marca/padrao-pomar.svg') center / 320px;
+  opacity: 0.2;
+}
+
+.centro {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-5);
+  max-width: var(--largura-texto);
+  text-align: center;
+}
+
+.botoes {
+  display: grid;
+  gap: var(--esp-3);
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .botoes {
+    display: flex;
+    justify-content: center;
+    width: auto;
+  }
+}
+
+/* Mancha no canto de baixo, à direita, escorrendo sobre o rodapé. */
+.mancha {
+  right: -50px;
+  bottom: -84px;
+  z-index: 2;
+  width: 108px;
+  --inclinacao: -6deg;
+}
+
+@media (min-width: 1024px) {
+  .mancha {
+    right: -60px;
+    bottom: -150px;
+    width: min(20vw, 230px);
+  }
+}

@@ -1,0 +1,84 @@
+.secao {
+  position: relative;
+  padding-block: var(--esp-secao);
+  background: var(--cor-kraft-claro);
+}
+
+/* A mancha fica na emenda entre as seções, dentro do respiro das duas. */
+.mancha {
+  top: -58px;
+  left: -50px;
+  width: 116px;
+  --inclinacao: -14deg;
+}
+
+.topo {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: center;
+  margin-bottom: var(--esp-7);
+  text-align: center;
+}
+
+.passos {
+  display: grid;
+  gap: var(--esp-7);
+}
+
+.passo {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: center;
+  text-align: center;
+}
+
+.passo p {
+  max-width: 22rem;
+  color: var(--cor-cacau-suave);
+}
+
+.icone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--cor-laranja);
+  border-radius: 50%;
+  color: var(--cor-cacau);
+}
+
+.icone svg {
+  width: 32px;
+  height: 32px;
+}
+
+.numero {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cor-cacau);
+  color: var(--cor-baunilha);
+  font-size: var(--fs-small);
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (min-width: 1024px) {
+  /* A altura é 1,07 da largura: o limite faz a geleia parar antes do título. */
+  .mancha {
+    top: -150px;
+    left: -90px;
+    width: min(26vw, calc((150px + var(--esp-secao)) * 0.9));
+  }
+
+  .passos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--esp-6);
+  }
+}

@@ -1,0 +1,95 @@
+/* A tela de pagamento dentro do site: uma coluna estreita em Creme claro. */
+.pagamento {
+  display: grid;
+  gap: var(--esp-4);
+  width: 100%;
+  max-width: 640px;
+  min-width: 0;
+}
+
+.titulo {
+  font-size: var(--fs-h3);
+}
+
+.resumo {
+  padding: var(--esp-3) var(--esp-4);
+  border: var(--borda);
+  border-radius: var(--raio-md);
+  background: var(--cor-creme);
+  overflow-wrap: anywhere;
+}
+
+.formulario {
+  min-width: 0;
+}
+
+.nota {
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+}
+
+.recusa {
+  color: var(--cor-cereja);
+  font-weight: 700;
+}
+
+.recusa::before {
+  content: '! ';
+}
+
+.falha {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: start;
+}
+
+.voltar {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--cor-canela);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Na página do pedido: o QR Code do Pix. */
+.comoPagar {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: center;
+  width: min(100%, 420px);
+  padding: var(--esp-5);
+  border: var(--borda);
+  border-radius: var(--raio-md);
+  background: var(--cor-creme);
+}
+
+.qr {
+  width: min(100%, 260px);
+  height: auto;
+  border-radius: var(--raio-sm);
+}
+
+.codigoPix {
+  width: 100%;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1.5px solid var(--cor-cacau-suave);
+  border-radius: var(--raio-sm);
+  background: var(--cor-creme);
+  color: var(--cor-cacau);
+  font: inherit;
+  font-size: max(1rem, 16px);
+  overflow-wrap: anywhere;
+  resize: none;
+}
+
+.copiar {
+  composes: botao primario total from '../ui/Botao.module.css';
+  font-family: inherit;
+}

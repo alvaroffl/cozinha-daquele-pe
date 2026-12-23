@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="216.5 61.5 440 440">
+  <!-- Favicon: a árvore do logo, com os mesmos galhos, folhas e frutos, sobre Baunilha.
+       O traço é mais grosso que no logo para a árvore continuar legível em 16 e 32px. -->
+  <defs>
+    <path id="folha" d="M0 0C12-11.5 32-11.5 45 0C32 11.5 12 11.5 0 0Z"/>
+  </defs>
+  <rect x="216.5" y="61.5" width="440" height="440" rx="88" fill="#F6EBD9"/>
+  <g fill="none" stroke="#3F1D0B" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="14">
+      <path d="M437 310C432 345 428 392 428 440"/>
+      <path d="M450 307C450 352 455 398 461 436"/>
+    </g>
+    <g stroke-width="12">
+      <path d="M444 310C442 270 445 222 452 172"/>
+      <path d="M437 290C418 262 396 240 372 230C356 222 342 214 332 192"/>
+      <path d="M372 230C362 214 360 205 360 196"/>
+      <path d="M352 216C334 206 316 200 300 196"/>
+      <path d="M436 322C410 312 382 304 356 302C326 300 298 296 272 290"/>
+      <path d="M380 305C380 318 380 330 381 342"/>
+      <path d="M318 298C310 312 302 324 296 336"/>
+      <path d="M404 307C404 298 404 290 405 282"/>
+      <path d="M451 306C470 284 488 266 504 260C524 252 544 250 560 255C576 260 590 266 600 275"/>
+      <path d="M506 259C508 248 510 238 510 226"/>
+      <path d="M552 253C548 270 542 286 536 314"/>
+      <path d="M560 255C570 248 580 242 590 236"/>
+      <path d="M462 322C470 334 474 346 475 356"/>
+    </g>
+    <g stroke-width="9">
+      <use href="#folha" transform="translate(452 168) rotate(-72)"/>
+      <use href="#folha" transform="translate(332 190) rotate(-100)"/>
+      <use href="#folha" transform="translate(360 196) rotate(-62)"/>
+      <use href="#folha" transform="translate(300 196) rotate(-150)"/>
+      <use href="#folha" transform="translate(272 290) rotate(-172)"/>
+      <use href="#folha" transform="translate(296 336) rotate(100)"/>
+      <use href="#folha" transform="translate(381 342) rotate(88)"/>
+      <use href="#folha" transform="translate(405 282) rotate(-88)"/>
+      <use href="#folha" transform="translate(510 226) rotate(-95)"/>
+      <use href="#folha" transform="translate(600 275) rotate(-8)"/>
+      <use href="#folha" transform="translate(536 314) rotate(96)"/>
+      <use href="#folha" transform="translate(590 236) rotate(-30)"/>
+    </g>
+  </g>
+  <g fill="#3F1D0B">
+    <ellipse cx="460" cy="184" rx="18" ry="17"/>
+    <ellipse cx="427" cy="208" rx="12.5" ry="12"/>
+    <ellipse cx="320" cy="222" rx="15" ry="14.5"/>
+    <ellipse cx="372" cy="252" rx="12" ry="12"/>
+    <ellipse cx="337" cy="316" rx="17" ry="17"/>
+    <ellipse cx="472" cy="247" rx="22" ry="20"/>
+    <ellipse cx="562" cy="228" rx="15" ry="14"/>
+    <ellipse cx="571" cy="302" rx="15" ry="14.5"/>
+    <ellipse cx="490" cy="307" rx="12" ry="12"/>
+    <ellipse cx="476" cy="364" rx="13" ry="21" transform="rotate(-15 476 364)"/>
+  </g>
+</svg>

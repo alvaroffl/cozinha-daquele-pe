@@ -1,0 +1,837 @@
+{
+  "produtos": [
+    {
+      "produto": "caponata-berinjela",
+      "origem": "caponata-berinjela/caponata-berinjela-frente-legumes.jpg",
+      "principal": true,
+      "arquivos": [
+        {
+          "arquivo": "produtos/caponata-berinjela/caponata-berinjela-frente-legumes-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 34
+        },
+        {
+          "arquivo": "produtos/caponata-berinjela/caponata-berinjela-frente-legumes-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 64
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/caponata-berinjela/caponata-berinjela-frente-legumes-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 5
+      }
+    },
+    {
+      "produto": "geleia-abacaxi",
+      "origem": "geleia-abacaxi/geleia-abacaxi-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-abacaxi/geleia-abacaxi-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 44
+        },
+        {
+          "arquivo": "produtos/geleia-abacaxi/geleia-abacaxi-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 92
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-abacaxi/geleia-abacaxi-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "geleia-abacaxi-hortela",
+      "origem": "geleia-abacaxi-hortela/geleia-abacaxi-hortela-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-abacaxi-hortela/geleia-abacaxi-hortela-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 33
+        },
+        {
+          "arquivo": "produtos/geleia-abacaxi-hortela/geleia-abacaxi-hortela-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 66
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-abacaxi-hortela/geleia-abacaxi-hortela-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 5
+      }
+    },
+    {
+      "produto": "geleia-abacaxi-pimenta",
+      "origem": "geleia-abacaxi-pimenta/geleia-abacaxi-pimenta-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-abacaxi-pimenta/geleia-abacaxi-pimenta-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 35
+        },
+        {
+          "arquivo": "produtos/geleia-abacaxi-pimenta/geleia-abacaxi-pimenta-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 71
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-abacaxi-pimenta/geleia-abacaxi-pimenta-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "geleia-amora",
+      "origem": "geleia-amora/geleia-amora-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-amora/geleia-amora-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 38
+        },
+        {
+          "arquivo": "produtos/geleia-amora/geleia-amora-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 77
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-amora/geleia-amora-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "geleia-artesanal-frutas-vermelhas",
+      "origem": "geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-colher-escorrendo-iogurte.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-colher-escorrendo-iogurte-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 56
+        },
+        {
+          "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-colher-escorrendo-iogurte-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 104
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-colher-escorrendo-iogurte-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 8
+      }
+    },
+    {
+      "produto": "geleia-artesanal-frutas-vermelhas",
+      "origem": "geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-frente-frutas-frescas.jpg",
+      "principal": true,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-frente-frutas-frescas-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 44
+        },
+        {
+          "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-frente-frutas-frescas-836.webp",
+          "largura": 836,
+          "altura": 836,
+          "kb": 72
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-frente-frutas-frescas-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "geleia-artesanal-frutas-vermelhas",
+      "origem": "geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-frente-queijos-figos.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-frente-queijos-figos-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 40
+        },
+        {
+          "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-frente-queijos-figos-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 84
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-frente-queijos-figos-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "geleia-artesanal-frutas-vermelhas",
+      "origem": "geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-vista-superior-tabua-frios.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-vista-superior-tabua-frios-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 71
+        },
+        {
+          "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-vista-superior-tabua-frios-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 145
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-artesanal-frutas-vermelhas/geleia-artesanal-frutas-vermelhas-vista-superior-tabua-frios-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 9
+      }
+    },
+    {
+      "produto": "geleia-damasco-laranja",
+      "origem": "geleia-damasco-laranja/geleia-damasco-laranja-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-damasco-laranja/geleia-damasco-laranja-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 38
+        },
+        {
+          "arquivo": "produtos/geleia-damasco-laranja/geleia-damasco-laranja-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 79
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-damasco-laranja/geleia-damasco-laranja-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "geleia-frutas-amarelas",
+      "origem": "geleia-frutas-amarelas/geleia-frutas-amarelas-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-frutas-amarelas/geleia-frutas-amarelas-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 36
+        },
+        {
+          "arquivo": "produtos/geleia-frutas-amarelas/geleia-frutas-amarelas-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 74
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-frutas-amarelas/geleia-frutas-amarelas-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "geleia-goiaba",
+      "origem": "geleia-goiaba/geleia-goiaba-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-goiaba/geleia-goiaba-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 31
+        },
+        {
+          "arquivo": "produtos/geleia-goiaba/geleia-goiaba-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 63
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-goiaba/geleia-goiaba-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 5
+      }
+    },
+    {
+      "produto": "geleia-laranja",
+      "origem": "geleia-laranja/geleia-laranja-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-laranja/geleia-laranja-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 36
+        },
+        {
+          "arquivo": "produtos/geleia-laranja/geleia-laranja-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 72
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-laranja/geleia-laranja-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "geleia-laranja-baia-casquinhas",
+      "origem": "geleia-laranja-baia-casquinhas/geleia-laranja-baia-casquinhas-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-laranja-baia-casquinhas/geleia-laranja-baia-casquinhas-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 38
+        },
+        {
+          "arquivo": "produtos/geleia-laranja-baia-casquinhas/geleia-laranja-baia-casquinhas-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 80
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-laranja-baia-casquinhas/geleia-laranja-baia-casquinhas-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "geleia-laranja-baia-premium",
+      "origem": "geleia-laranja-baia-premium/geleia-laranja-baia-premium-cafe-da-manha-cama.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-laranja-baia-premium/geleia-laranja-baia-premium-cafe-da-manha-cama-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 34
+        },
+        {
+          "arquivo": "produtos/geleia-laranja-baia-premium/geleia-laranja-baia-premium-cafe-da-manha-cama-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 72
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-laranja-baia-premium/geleia-laranja-baia-premium-cafe-da-manha-cama-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 5
+      }
+    },
+    {
+      "produto": "geleia-laranja-baia-premium",
+      "origem": "geleia-laranja-baia-premium/geleia-laranja-baia-premium-frente-laranjas-canela.jpg",
+      "principal": true,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-laranja-baia-premium/geleia-laranja-baia-premium-frente-laranjas-canela-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 29
+        },
+        {
+          "arquivo": "produtos/geleia-laranja-baia-premium/geleia-laranja-baia-premium-frente-laranjas-canela-785.webp",
+          "largura": 785,
+          "altura": 785,
+          "kb": 40
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-laranja-baia-premium/geleia-laranja-baia-premium-frente-laranjas-canela-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 4
+      }
+    },
+    {
+      "produto": "geleia-laranja-baia-premium",
+      "origem": "geleia-laranja-baia-premium/geleia-laranja-baia-premium-presente-caixa-kraft.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-laranja-baia-premium/geleia-laranja-baia-premium-presente-caixa-kraft-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 44
+        },
+        {
+          "arquivo": "produtos/geleia-laranja-baia-premium/geleia-laranja-baia-premium-presente-caixa-kraft-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 87
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-laranja-baia-premium/geleia-laranja-baia-premium-presente-caixa-kraft-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "geleia-laranja-gengibre",
+      "origem": "geleia-laranja-gengibre/geleia-laranja-gengibre-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-laranja-gengibre/geleia-laranja-gengibre-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 34
+        },
+        {
+          "arquivo": "produtos/geleia-laranja-gengibre/geleia-laranja-gengibre-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 67
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-laranja-gengibre/geleia-laranja-gengibre-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 5
+      }
+    },
+    {
+      "produto": "geleia-limao-siciliano-pimenta",
+      "origem": "geleia-limao-siciliano-pimenta/geleia-limao-siciliano-pimenta-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-limao-siciliano-pimenta/geleia-limao-siciliano-pimenta-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 35
+        },
+        {
+          "arquivo": "produtos/geleia-limao-siciliano-pimenta/geleia-limao-siciliano-pimenta-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 71
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-limao-siciliano-pimenta/geleia-limao-siciliano-pimenta-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 5
+      }
+    },
+    {
+      "produto": "geleia-manga-cardamomo-gengibre",
+      "origem": "geleia-manga-cardamomo-gengibre/geleia-manga-cardamomo-gengibre-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-manga-cardamomo-gengibre/geleia-manga-cardamomo-gengibre-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 35
+        },
+        {
+          "arquivo": "produtos/geleia-manga-cardamomo-gengibre/geleia-manga-cardamomo-gengibre-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 72
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-manga-cardamomo-gengibre/geleia-manga-cardamomo-gengibre-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "geleia-mexirica",
+      "origem": "geleia-mexirica/geleia-mexirica-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-mexirica/geleia-mexirica-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 34
+        },
+        {
+          "arquivo": "produtos/geleia-mexirica/geleia-mexirica-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 68
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-mexirica/geleia-mexirica-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 5
+      }
+    },
+    {
+      "produto": "geleia-peras-ao-vinho",
+      "origem": "geleia-peras-ao-vinho/geleia-peras-ao-vinho-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-peras-ao-vinho/geleia-peras-ao-vinho-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 34
+        },
+        {
+          "arquivo": "produtos/geleia-peras-ao-vinho/geleia-peras-ao-vinho-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 69
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-peras-ao-vinho/geleia-peras-ao-vinho-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 5
+      }
+    },
+    {
+      "produto": "geleia-pessego",
+      "origem": "geleia-pessego/geleia-pessego-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-pessego/geleia-pessego-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 33
+        },
+        {
+          "arquivo": "produtos/geleia-pessego/geleia-pessego-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 66
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-pessego/geleia-pessego-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 5
+      }
+    },
+    {
+      "produto": "geleia-pimenta-agridoce",
+      "origem": "geleia-pimenta-agridoce/geleia-pimenta-agridoce-frente-padrao.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/geleia-pimenta-agridoce/geleia-pimenta-agridoce-frente-padrao-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 35
+        },
+        {
+          "arquivo": "produtos/geleia-pimenta-agridoce/geleia-pimenta-agridoce-frente-padrao-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 69
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/geleia-pimenta-agridoce/geleia-pimenta-agridoce-frente-padrao-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "tomate-cereja-confitado",
+      "origem": "tomate-cereja-confitado/tomate-cereja-confitado-close-rotulo.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/tomate-cereja-confitado/tomate-cereja-confitado-close-rotulo-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 49
+        },
+        {
+          "arquivo": "produtos/tomate-cereja-confitado/tomate-cereja-confitado-close-rotulo-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 97
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/tomate-cereja-confitado/tomate-cereja-confitado-close-rotulo-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 7
+      }
+    },
+    {
+      "produto": "tomate-cereja-confitado",
+      "origem": "tomate-cereja-confitado/tomate-cereja-confitado-frente-pao-alecrim.jpg",
+      "principal": true,
+      "arquivos": [
+        {
+          "arquivo": "produtos/tomate-cereja-confitado/tomate-cereja-confitado-frente-pao-alecrim-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 46
+        },
+        {
+          "arquivo": "produtos/tomate-cereja-confitado/tomate-cereja-confitado-frente-pao-alecrim-930.webp",
+          "largura": 930,
+          "altura": 930,
+          "kb": 86
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/tomate-cereja-confitado/tomate-cereja-confitado-frente-pao-alecrim-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 6
+      }
+    },
+    {
+      "produto": "tomate-cereja-confitado",
+      "origem": "tomate-cereja-confitado/tomate-cereja-confitado-frente-prateleira-temperos.jpg",
+      "principal": false,
+      "arquivos": [
+        {
+          "arquivo": "produtos/tomate-cereja-confitado/tomate-cereja-confitado-frente-prateleira-temperos-600.webp",
+          "largura": 600,
+          "altura": 600,
+          "kb": 47
+        },
+        {
+          "arquivo": "produtos/tomate-cereja-confitado/tomate-cereja-confitado-frente-prateleira-temperos-1024.webp",
+          "largura": 1024,
+          "altura": 1024,
+          "kb": 101
+        }
+      ],
+      "miniatura": {
+        "arquivo": "produtos/tomate-cereja-confitado/tomate-cereja-confitado-frente-prateleira-temperos-mini.webp",
+        "largura": 160,
+        "altura": 160,
+        "kb": 7
+      }
+    }
+  ],
+  "processo": [
+    {
+      "origem": "geleia-frutas-vermelhas-artesanal/geleia-frutas-vermelhas-artesanal-panela-cozimento.jpg",
+      "arquivos": [
+        {
+          "arquivo": "processo/geleia-frutas-vermelhas-artesanal-panela-cozimento-600.webp",
+          "largura": 600,
+          "altura": 1066,
+          "kb": 71
+        },
+        {
+          "arquivo": "processo/geleia-frutas-vermelhas-artesanal-panela-cozimento-1024.webp",
+          "largura": 1024,
+          "altura": 1820,
+          "kb": 171
+        }
+      ]
+    },
+    {
+      "origem": "geleia-laranja-panela-edicao/geleia-laranja-panela-cozimento-edicao.jpg",
+      "arquivos": [
+        {
+          "arquivo": "processo/geleia-laranja-panela-cozimento-edicao-600.webp",
+          "largura": 600,
+          "altura": 1066,
+          "kb": 72
+        },
+        {
+          "arquivo": "processo/geleia-laranja-panela-cozimento-edicao-1024.webp",
+          "largura": 1024,
+          "altura": 1820,
+          "kb": 173
+        }
+      ]
+    }
+  ],
+  "excluidas": [
+    {
+      "origem": "geleia-abacaxi/geleia-abacaxi-frente-marmore-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-abacaxi-hortela/geleia-abacaxi-hortela-frente-marmore-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-abacaxi-pimenta/geleia-abacaxi-pimenta-frente-marmore-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-amora/geleia-amora-frente-marmore-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-damasco-laranja/geleia-damasco-laranja-frente-marmore-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-frutas-amarelas/geleia-frutas-amarelas-frente-pao-cafe.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-frutas-amarelas/geleia-frutas-amarelas-frente-tabua-cozinha.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-frutas-amarelas/geleia-frutas-amarelas-vista-superior-maracuja-manga.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-frutas-vermelhas-artesanal/geleia-frutas-vermelhas-artesanal-infografico-brix.png",
+      "motivo": "infográfico, será refeito com dados confirmados"
+    },
+    {
+      "origem": "geleia-goiaba/geleia-goiaba-frente-marmore-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-laranja/geleia-laranja-frente-rotulo-real.jpg",
+      "motivo": "substituída pela foto do pote no mármore"
+    },
+    {
+      "origem": "geleia-laranja/geleia-laranja-mesa-cafe-ia.jpg",
+      "motivo": "substituída pela foto do pote no mármore"
+    },
+    {
+      "origem": "geleia-laranja/geleia-laranja-mesa-marmore-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-laranja-baia-casquinhas/geleia-laranja-baia-casquinhas-frente-mesa-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-laranja-baia-premium/geleia-laranja-baia-premium-divulgacao-drink.jpg",
+      "motivo": "peça de divulgação com texto por cima"
+    },
+    {
+      "origem": "geleia-laranja-gengibre/geleia-laranja-gengibre-frente-marmore-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-limao-siciliano-pimenta/geleia-limao-siciliano-pimenta-frente-limoes.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-manga-cardamomo-gengibre/geleia-manga-cardamomo-gengibre-divulgacao-embalagem.jpg",
+      "motivo": "peça de divulgação com texto por cima"
+    },
+    {
+      "origem": "geleia-manga-cardamomo-gengibre/geleia-manga-cardamomo-gengibre-dupla-pao-mangas.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-manga-cardamomo-gengibre/geleia-manga-cardamomo-gengibre-frente-mangas-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-manga-cardamomo-gengibre/geleia-manga-cardamomo-gengibre-lote-potes-cozinha.jpg",
+      "motivo": "logo de outra marca na tábua, colado nos potes"
+    },
+    {
+      "origem": "geleia-manga-cardamomo-gengibre/geleia-manga-cardamomo-gengibre-vista-superior-especiarias.jpg",
+      "motivo": "logo de outra marca na tábua, colado no pote"
+    },
+    {
+      "origem": "geleia-mexirica/geleia-mexirica-close-tampa-cobre.jpg",
+      "motivo": "sem a placa com texto, sobra um recorte menor que 600px"
+    },
+    {
+      "origem": "geleia-mexirica/geleia-mexirica-frente-pao-manteiga.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-mexirica/geleia-mexirica-frente-tigela-frutas.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-peras-ao-vinho/geleia-peras-ao-vinho-frente-marmore-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-pessego/geleia-pessego-frente-marmore-ia.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-pimenta-agridoce/geleia-pimenta-agridoce-frente-colheres-cobre.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-pimenta-agridoce/geleia-pimenta-agridoce-harmonizacao-carne-queijo-grelhados.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    },
+    {
+      "origem": "geleia-pimenta-agridoce/geleia-pimenta-agridoce-harmonizacao-pera-assada.jpg",
+      "motivo": "rótulo antigo, substituída pela foto no padrão novo (2026-12-01)"
+    }
+  ]
+}

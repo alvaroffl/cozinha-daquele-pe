@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logo Cozinha D'aquele pé, redesenhado a partir do original (traço, sem fundo). Fontes: Kaushan Script e Montserrat 800 (Google Fonts). Converter textos em curvas antes de mandar para gráfica. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2280" height="1980" viewBox="75 115 760 660">
+<defs>
+<style>@import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&amp;family=Montserrat:wght@800&amp;display=swap');</style>
+<path id="folha" d="M0 0 C 12 -11.5, 32 -11.5, 45 0 C 32 11.5, 12 11.5, 0 0 Z"/>
+<mask id="recorte" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+<rect x="0" y="0" width="1000" height="1000" fill="#fff"/>
+<text x="455" y="530" text-anchor="middle" textLength="672" lengthAdjust="spacingAndGlyphs" font-family="Kaushan Script" font-size="156" fill="#000" stroke="#000" stroke-width="24" stroke-linejoin="round">D’aquele Pé</text>
+<g fill="#000" stroke="#000" stroke-width="24" stroke-linejoin="round">
+<path d="M445 650 C 420 660, 386 690, 377 740 C 406 731, 440 700, 445 650 Z"/>
+<path d="M458 650 C 484 659, 512 684, 506 726 C 480 722, 460 699, 458 650 Z"/>
+<rect x="428" y="680" width="52" height="50"/>
+</g>
+<g fill="#000" stroke="#000" stroke-width="10" transform="translate(445 440) scale(0.9) translate(-445 -440)">
+<use href="#folha" transform="translate(452 168) rotate(-72)"/>
+<use href="#folha" transform="translate(332 190) rotate(-100)"/>
+<use href="#folha" transform="translate(360 196) rotate(-62)"/>
+<use href="#folha" transform="translate(300 196) rotate(-150)"/>
+<use href="#folha" transform="translate(510 226) rotate(-95)"/>
+<use href="#folha" transform="translate(590 236) rotate(-30)"/>
+</g>
+</mask>
+</defs>
+
+<circle cx="453" cy="425" r="278" fill="none" stroke="#3F1D0B" stroke-width="7" mask="url(#recorte)"/>
+
+<g transform="translate(445 440) scale(0.9) translate(-445 -440)">
+<g fill="none" stroke="#3F1D0B" stroke-linecap="round" stroke-linejoin="round">
+<path d="M437 310 C 432 345, 428 392, 428 440" stroke-width="5.4"/>
+<path d="M450 307 C 450 352, 455 398, 461 436" stroke-width="5.4"/>
+<g stroke-width="5">
+<path d="M444 310 C 442 270, 445 222, 452 172"/>
+<path d="M437 290 C 418 262, 396 240, 372 230 C 356 222, 342 214, 332 192"/>
+<path d="M372 230 C 362 214, 360 205, 360 196"/>
+<path d="M352 216 C 334 206, 316 200, 300 196"/>
+<path d="M436 322 C 410 312, 382 304, 356 302 C 326 300, 298 296, 272 290"/>
+<path d="M380 305 C 380 318, 380 330, 381 342"/>
+<path d="M318 298 C 310 312, 302 324, 296 336"/>
+<path d="M404 307 C 404 298, 404 290, 405 282"/>
+<path d="M451 306 C 470 284, 488 266, 504 260 C 524 252, 544 250, 560 255 C 576 260, 590 266, 600 275"/>
+<path d="M506 259 C 508 248, 510 238, 510 226"/>
+<path d="M552 253 C 548 270, 542 286, 536 314"/>
+<path d="M560 255 C 570 248, 580 242, 590 236"/>
+<path d="M462 322 C 470 334, 474 346, 475 356"/>
+</g>
+<g stroke-width="3.8">
+<g transform="translate(452 168) rotate(-72)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+<g transform="translate(332 190) rotate(-100)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+<g transform="translate(360 196) rotate(-62)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+<g transform="translate(300 196) rotate(-150)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+<g transform="translate(272 290) rotate(-172)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+<g transform="translate(296 336) rotate(100)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+<g transform="translate(381 342) rotate(88)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+<g transform="translate(405 282) rotate(-88)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+<g transform="translate(510 226) rotate(-95)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+<g transform="translate(600 275) rotate(-8)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+<g transform="translate(536 314) rotate(96)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+<g transform="translate(590 236) rotate(-30)"><use href="#folha"/><path d="M6 0 L 39 0"/></g>
+</g>
+</g>
+<g fill="#3F1D0B">
+<ellipse cx="460" cy="184" rx="14.5" ry="13.5"/>
+<ellipse cx="427" cy="208" rx="10" ry="9.5"/>
+<ellipse cx="320" cy="222" rx="12" ry="11.5"/>
+<ellipse cx="372" cy="252" rx="9.5" ry="9.5"/>
+<ellipse cx="337" cy="316" rx="13.5" ry="13.5"/>
+<ellipse cx="472" cy="247" rx="17.5" ry="16"/>
+<ellipse cx="562" cy="228" rx="12" ry="11"/>
+<ellipse cx="571" cy="302" rx="12" ry="11.5"/>
+<ellipse cx="490" cy="307" rx="9.5" ry="9.5"/>
+<ellipse cx="476" cy="364" rx="10.5" ry="17" transform="rotate(-15 476 364)"/>
+</g>
+</g>
+
+<text x="455" y="530" text-anchor="middle" textLength="672" lengthAdjust="spacingAndGlyphs" font-family="Kaushan Script" font-size="156" fill="#3F1D0B" stroke="#3F1D0B" stroke-width="3.5" stroke-linejoin="round">D’aquele Pé</text>
+<text x="449" y="617" text-anchor="middle" textLength="323" lengthAdjust="spacingAndGlyphs" font-family="Montserrat" font-weight="800" font-size="27" fill="#3F1D0B">PRODUTOS ARTESANAIS</text>
+
+<g fill="none" stroke="#3F1D0B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M445 650 C 420 660, 386 690, 377 740 C 406 731, 440 700, 445 650 Z"/>
+<path d="M436 667 C 419 685, 401 706, 391 726"/>
+<path d="M458 650 C 484 659, 512 684, 506 726 C 480 722, 460 699, 458 650 Z"/>
+<path d="M467 668 C 482 684, 494 700, 500 714"/>
+</g>
+</svg>

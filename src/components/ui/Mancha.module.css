@@ -1,0 +1,26 @@
+.mancha {
+  position: absolute;
+  display: block;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 30%;
+  transform: rotate(var(--inclinacao, 0deg)) scale(calc(0.7 + 0.3 * var(--p, 1)));
+  transition: transform var(--dur-rapida) linear;
+}
+
+/* Os pingos escorrem conforme a seção entra na tela. */
+.pingo {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(calc(0.2 + 0.8 * var(--p, 1)));
+  transition: transform var(--dur-rapida) linear;
+}
+
+.brilho {
+  fill: none;
+  stroke: var(--cor-creme);
+  stroke-opacity: 0.35;
+  stroke-width: 5;
+  stroke-linecap: round;
+}

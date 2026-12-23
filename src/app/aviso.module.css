@@ -1,0 +1,31 @@
+/* Páginas de aviso: não encontrada e erro. */
+.aviso {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-4);
+  max-width: var(--largura-texto);
+  padding-block: var(--esp-secao);
+  text-align: center;
+}
+
+.titulo {
+  font-size: var(--fs-h2);
+}
+
+.texto {
+  color: var(--cor-cacau-suave);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-3);
+  margin-top: var(--esp-3);
+}
+
+.tentar {
+  composes: botao primario from '../components/ui/Botao.module.css';
+  font-family: inherit;
+  cursor: var(--cursor-clique);
+}

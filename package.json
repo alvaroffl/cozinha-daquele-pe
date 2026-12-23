@@ -1,0 +1,37 @@
+{
+  "name": "site-cozinha-daquele-pe",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "imagens": "node scripts/copiar-imagens.mjs",
+    "predev": "npm run imagens",
+    "dev": "next dev",
+    "prebuild": "npm run imagens",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --import ./testes/carregar.mjs --test \"testes/*.test.mjs\""
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "next": "^16.4.6",
+    "nodemailer": "^10.6.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "eslint": "^10.15.0",
+    "eslint-config-next": "^16.4.6",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,536 @@
+/*
+ * Estado padrão (sem JavaScript): uma tela só, com a foto do produto e as três
+ * frases à vista (--p vale 1). O modo animado, no fim do arquivo, liga a cena
+ * presa à rolagem.
+ */
+
+.abertura {
+  position: relative;
+  background: var(--cor-baunilha);
+}
+
+.palco {
+  /* Os três tempos do título (specs/design.md, seção 13). */
+  --t1: clamp(0, (var(--p) - 0.06) / 0.1, 1);
+  --t2: clamp(0, (var(--p) - 0.23) / 0.1, 1);
+  --t3: clamp(0, (var(--p) - 0.4) / 0.1, 1);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  /* Texto, pote (o espaço que sobrar) e dica de rolagem. */
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  min-height: calc(100svh - var(--altura-cabecalho));
+  padding: var(--esp-6) var(--margem) 0;
+  overflow: hidden;
+  /*
+   * clip, e não só hidden: com hidden o palco ainda rola por dentro quando um
+   * botão dele recebe foco (as bolinhas de sabor), e tudo sobe, deixando a
+   * parte de baixo vazia.
+   */
+  overflow: clip;
+}
+
+/*
+ * Padrão pomar, bem discreto (7%): o próprio fundo do palco, com uma camada de
+ * baunilha a 93% por cima. Antes era um ::before com z-index -1, que o Chrome
+ * desenhava fora do lugar no palco preso à rolagem e deixava a faixa de baixo
+ * sem galhos.
+ *
+ * O desenho vai dentro do CSS (é o mesmo de public/img/marca/padrao-pomar*.svg,
+ * sem os comentários): é o maior elemento da primeira tela, e assim aparece
+ * junto com o texto, sem esperar mais uma ida ao servidor.
+ */
+.palco {
+  --veu-baunilha: linear-gradient(rgb(246 235 217 / 0.93), rgb(246 235 217 / 0.93));
+  background:
+    var(--veu-baunilha),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cdefs%3E%3Cpath id='folha' d='M0 0C6.4-6.1 17.1-6.1 24 0C17.1 6.1 6.4 6.1 0 0ZM3.2 0H20.8'/%3E%3C/defs%3E%3Cg fill='none' stroke='%234A3426' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(34 112) rotate(-16)'%3E%3Cpath d='M0 0C24-4 52-6 92-16' stroke-width='2'/%3E%3Cpath d='M38-5C40-14 44-22 50-29' stroke-width='2'/%3E%3Cpath d='M26-4C27 1 28 6 28 10'/%3E%3Cpath d='M64-9C66-3 67 2 67 8'/%3E%3Cuse href='%23folha' transform='translate(92 -16) rotate(-14)'/%3E%3Cuse href='%23folha' transform='translate(50 -29) rotate(-64)'/%3E%3Cuse href='%23folha' transform='translate(14 -2) rotate(-122)'/%3E%3Cuse href='%23folha' transform='translate(80 -13) rotate(48)'/%3E%3Cg fill='%234A3426' stroke='none'%3E%3Ccircle cx='28' cy='15.5' r='5.5'/%3E%3Ccircle cx='67' cy='13' r='5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(252 92) rotate(10)'%3E%3Cpath d='M0-7C0-14 2-20 6-26'/%3E%3Cuse href='%23folha' transform='translate(4 -20) rotate(-24)'/%3E%3Ccircle cx='0' cy='0' r='7' fill='%234A3426' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(184 238) rotate(4)'%3E%3Cpath d='M0 0C14-4 30-4 46 2' stroke-width='2'/%3E%3Cpath d='M10-2V9M22-3V11M34-1V9'/%3E%3Cuse href='%23folha' transform='translate(46 2) rotate(-22)'/%3E%3Cuse href='%23folha' transform='translate(0 0) rotate(-158)'/%3E%3Cg fill='%234A3426' stroke='none'%3E%3Ccircle cx='10' cy='13.5' r='4.5'/%3E%3Ccircle cx='22' cy='16' r='5.2'/%3E%3Ccircle cx='34' cy='13.5' r='4.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(64 262) rotate(-40)'%3E%3Cpath d='M-6 0H0'/%3E%3Cuse href='%23folha'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center top / 240px,
+    var(--cor-baunilha);
+}
+
+.texto {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-3);
+  max-width: var(--largura-texto);
+  text-align: center;
+}
+
+.titulo {
+  font-size: var(--fs-display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+/* Cada palavra ganha um traço de geleia no seu tempo. */
+.palavra {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.palavra::after {
+  content: '';
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.06em;
+  z-index: -1;
+  height: 0.16em;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-geleia-viva);
+  opacity: 0.55;
+  transform-origin: left;
+  transform: scaleX(var(--tw));
+  transition: transform var(--dur-rapida) linear;
+}
+
+.t1 {
+  --tw: var(--t1);
+}
+
+.t2 {
+  --tw: var(--t2);
+}
+
+.t3 {
+  --tw: var(--t3);
+}
+
+.legendas {
+  display: grid;
+  gap: var(--esp-3);
+  color: var(--cor-cacau-suave);
+}
+
+.tempos {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.tempo strong {
+  color: var(--cor-cacau);
+}
+
+/* "Ir direto ao catálogo": só no celular e no tablet (fim do arquivo). */
+.atalho {
+  display: none;
+}
+
+
+/*
+ * A área do pote ocupa o que sobra do palco. O pote se mede por ela (unidades
+ * cqw e cqh), então cabe inteiro em qualquer tela, sem encostar no texto nem
+ * na dica. A proporção do desenho é 360 x 440 (0,818).
+ */
+.area {
+  /*
+   * A largura do pote, usada por ele e pelo nome do sabor. As unidades cq são
+   * resolvidas em quem usa a variável (os filhos), em relação à área. Embaixo
+   * fica a fileira de bolinhas (86px).
+   */
+  /*
+   * Cresce com a tela: até 82% da largura e 620px, limitado pela altura que
+   * sobra depois do que fica embaixo (--embaixo: "Nossos destaques" e as
+   * bolinhas). O nome do sabor ao fundo cabe no vão acima da tampa, que já
+   * faz parte da caixa do pote.
+   */
+  --embaixo: 176px;
+  --cena-largura: min(82cqw, 620px, (100cqh - 2 * var(--esp-5) - var(--embaixo)) * 0.818);
+  /* A tampa do pote 3D começa a 30% da altura da caixa dele (a câmera deixa folga para ela abrir). */
+  --tampa: 0.3;
+  position: relative;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 260px;
+}
+
+.cena {
+  position: relative;
+  /* Embaixo do pote ficam "Nossos destaques" e a fileira de bolinhas de sabor. */
+  width: var(--cena-largura);
+  margin-bottom: var(--embaixo);
+}
+
+/* "Nossos destaques": subtítulo em café, entre o pote e as bolinhas. Some quando a rolagem começa. */
+.destaques {
+  position: absolute;
+  top: calc(100% + var(--esp-5));
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  font-size: var(--fs-h3);
+  white-space: nowrap;
+  color: var(--cor-logo);
+  opacity: clamp(0, 1 - var(--p, 0) * 6, 1);
+}
+
+/*
+ * O nome do sabor ao fundo, como na referência: Fraunces enorme, no vão entre
+ * o subtítulo (o alto da área) e a tampa do pote, centrado nele e sem encostar
+ * em nenhum dos dois. --vao é a altura desse vão: a caixa do pote fica
+ * centrada na área e a tampa vem um pouco abaixo do alto dela (--tampa). O
+ * tamanho é o menor entre caber na largura (pelo número de letras), 12rem e
+ * caber na altura do vão, com 12px de folga em cima e embaixo. O tom é o do
+ * pote, mais fundo (corDoNome), a 38%.
+ */
+.fundo {
+  --vao: calc((100cqh - var(--cena-largura) / 0.818 - var(--embaixo)) / 2 + var(--tampa) * var(--cena-largura) / 0.818);
+  position: absolute;
+  top: calc(var(--vao) / 2);
+  left: 50%;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.nomeAoFundo {
+  grid-area: 1 / 1;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  font-size: min(calc(165vw / var(--letras)), 12rem, calc((var(--vao) - 24px) * 1.05));
+  /* A caixa da linha do tamanho das letras, com as pernas do "j" e do "g". */
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--cor-do-nome);
+  opacity: calc(0.38 * clamp(0, 1 - var(--p, 0) * 6, 1));
+  animation: nome-chega 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes nome-chega {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    filter: blur(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nomeAoFundo {
+    animation: nome-aparece 400ms ease-out backwards;
+  }
+
+  @keyframes nome-aparece {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+.dica {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  /*
+   * O título cabe numa linha. Sem isto, a fonte de reserva (mais larga) quebrava
+   * em duas antes de a Fraunces chegar, e a abertura inteira pulava.
+   */
+  .titulo {
+    white-space: nowrap;
+  }
+
+  .palco {
+    background:
+      var(--veu-baunilha),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cdefs%3E%3Cpath id='folha' d='M0 0C6.4-6.1 17.1-6.1 24 0C17.1 6.1 6.4 6.1 0 0ZM3.2 0H20.8'/%3E%3C/defs%3E%3Cg fill='none' stroke='%234A3426' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(40 116) rotate(-16)'%3E%3Cpath d='M0 0C24-4 52-6 92-16' stroke-width='2'/%3E%3Cpath d='M38-5C40-14 44-22 50-29' stroke-width='2'/%3E%3Cpath d='M26-4C27 1 28 6 28 10'/%3E%3Cpath d='M64-9C66-3 67 2 67 8'/%3E%3Cuse href='%23folha' transform='translate(92 -16) rotate(-14)'/%3E%3Cuse href='%23folha' transform='translate(50 -29) rotate(-64)'/%3E%3Cuse href='%23folha' transform='translate(14 -2) rotate(-122)'/%3E%3Cuse href='%23folha' transform='translate(80 -13) rotate(48)'/%3E%3Cg fill='%234A3426' stroke='none'%3E%3Ccircle cx='28' cy='15.5' r='5.5'/%3E%3Ccircle cx='67' cy='13' r='5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(236 74) rotate(10)'%3E%3Cpath d='M0-7C0-14 2-20 6-26'/%3E%3Cuse href='%23folha' transform='translate(4 -20) rotate(-24)'/%3E%3Ccircle cx='0' cy='0' r='7' fill='%234A3426' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(150 196) rotate(-48)'%3E%3Cpath d='M-6 0H0'/%3E%3Cuse href='%23folha'/%3E%3C/g%3E%3Cg transform='translate(54 250) rotate(4)'%3E%3Cpath d='M0 0C14-4 30-4 46 2' stroke-width='2'/%3E%3Cpath d='M10-2V9M22-3V11M34-1V9'/%3E%3Cuse href='%23folha' transform='translate(46 2) rotate(-22)'/%3E%3Cuse href='%23folha' transform='translate(0 0) rotate(-158)'/%3E%3Cg fill='%234A3426' stroke='none'%3E%3Ccircle cx='10' cy='13.5' r='4.5'/%3E%3Ccircle cx='22' cy='16' r='5.2'/%3E%3Ccircle cx='34' cy='13.5' r='4.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(286 236) scale(-1 1) rotate(-8)'%3E%3Cpath d='M0 0C20-3 44-4 70-12' stroke-width='2'/%3E%3Cpath d='M16-2C17 3 18 7 18 11'/%3E%3Cuse href='%23folha' transform='translate(70 -12) rotate(-14)'/%3E%3Cuse href='%23folha' transform='translate(32 -4) rotate(-68)'/%3E%3Cuse href='%23folha' transform='translate(50 -7) rotate(60)'/%3E%3Ccircle cx='18' cy='16' r='5' fill='%234A3426' stroke='none'/%3E%3C/g%3E%3Cuse href='%23folha' transform='translate(176 40) rotate(28)'/%3E%3Cuse href='%23folha' transform='translate(286 150) rotate(-104)'/%3E%3Cg transform='translate(176 296) rotate(-28)'%3E%3Cpath d='M0-5C0-11 1-16 4-20'/%3E%3Cuse href='%23folha' transform='translate(3 -16) rotate(-150)'/%3E%3Ccircle cx='0' cy='0' r='5' fill='%234A3426' stroke='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center top / 320px,
+      var(--cor-baunilha);
+  }
+
+  .tempos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--esp-5);
+    font-size: var(--fs-small);
+  }
+}
+
+/* Modo animado: a cena presa à rolagem. */
+:global(html.movimento) .abertura {
+  height: 250vh;
+}
+
+:global(html.movimento) .palco {
+  position: sticky;
+  top: var(--altura-cabecalho);
+  height: calc(100svh - var(--altura-cabecalho));
+  min-height: 0;
+}
+
+/* Subtítulo e frases ocupam o mesmo lugar e se revezam. */
+:global(html.movimento) .legendas {
+  gap: 0;
+}
+
+:global(html.movimento) .subtitulo,
+:global(html.movimento) .tempos,
+:global(html.movimento) .tempo {
+  grid-area: 1 / 1;
+}
+
+:global(html.movimento) .tempos {
+  grid-template-columns: none;
+  font-size: var(--fs-lead);
+}
+
+/*
+ * A frase que sai some na primeira metade da troca e a que entra aparece na
+ * segunda. Assim duas frases nunca ficam uma por cima da outra.
+ */
+:global(html.movimento) .subtitulo {
+  opacity: clamp(0, 1 - var(--t1) * 2, 1);
+}
+
+:global(html.movimento) .tempo {
+  transition: opacity var(--dur-rapida) linear;
+}
+
+:global(html.movimento) .tempo.t1 {
+  opacity: min(clamp(0, var(--t1) * 2 - 1, 1), clamp(0, 1 - var(--t2) * 2, 1));
+}
+
+:global(html.movimento) .tempo.t2 {
+  opacity: min(clamp(0, var(--t2) * 2 - 1, 1), clamp(0, 1 - var(--t3) * 2, 1));
+}
+
+:global(html.movimento) .tempo.t3 {
+  opacity: clamp(0, var(--t3) * 2 - 1, 1);
+}
+
+:global(html.movimento) .dica {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-2);
+  padding-bottom: var(--esp-5);
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  opacity: calc(1 - var(--t1));
+}
+
+:global(html.movimento) .dica::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+@media (min-width: 1024px) {
+  :global(html.movimento) .abertura {
+    height: 300vh;
+  }
+}
+
+/*
+ * Telas baixas (celulares pequenos e notebooks): o texto e as folgas encolhem,
+ * para o pote não virar um ponto no meio da tela.
+ */
+@media (max-height: 760px) {
+  .palco {
+    padding-top: var(--esp-3);
+  }
+
+  .texto {
+    gap: var(--esp-2);
+  }
+
+  .titulo {
+    font-size: min(var(--fs-display), 7vh);
+  }
+
+  .legendas {
+    font-size: var(--fs-small);
+  }
+
+  .legendas :global(.lead) {
+    font-size: var(--fs-small);
+  }
+
+  .area {
+    --embaixo: 142px;
+    --cena-largura: min(82cqw, 620px, (100cqh - var(--esp-2) - var(--embaixo)) * 0.818);
+  }
+
+  .destaques {
+    top: calc(100% + var(--esp-2));
+    font-size: 1.0625rem;
+  }
+
+  :global(html.movimento) .dica {
+    gap: var(--esp-1);
+    padding-bottom: var(--esp-2);
+  }
+}
+
+/*
+ * Celular e tablet (specs/design.md, seção 14). Entram o atalho do catálogo e
+ * um encaixe diferente do pote: os 30% do alto da caixa dele são a folga da
+ * tampa, vazios com o pote fechado, e podem passar por cima do que está acima.
+ * Assim o pote fica maior nas telas pequenas, e o nome do sabor ganha um lugar
+ * garantido (--nome) entre o atalho e a tampa.
+ */
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  .atalho {
+    position: relative;
+    /* Por cima da folga da caixa do pote. */
+    z-index: 11;
+    display: inline-flex;
+    align-items: center;
+    /* Fino na tela (32px), a pedido de Lisboa; o toque continua com 44px (::after). */
+    min-height: 32px;
+    padding-inline: var(--esp-4);
+    border: 1.5px solid var(--cor-cacau);
+    border-radius: var(--raio-pilula);
+    background: var(--cor-creme);
+    color: var(--cor-cacau);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-rapida) var(--curva),
+      color var(--dur-rapida) var(--curva),
+      transform var(--dur-rapida) var(--curva);
+  }
+
+  .atalho::after {
+    content: '';
+    position: absolute;
+    inset: -6px 0;
+  }
+
+  .atalho:active {
+    transform: translateY(1px);
+  }
+
+  .texto {
+    gap: var(--esp-2);
+  }
+
+  .area {
+    --embaixo: 166px;
+    --nome: clamp(40px, 17cqh, 124px);
+    --cena-largura: min(82cqw, 620px, (100cqh - var(--embaixo) - var(--nome)) / 0.7 * 0.818);
+  }
+
+  .cena {
+    margin-top: calc(var(--nome) - var(--tampa) * var(--cena-largura) / 0.818);
+  }
+
+  .fundo {
+    --vao: calc((100cqh - var(--nome) - (1 - var(--tampa)) * var(--cena-largura) / 0.818 - var(--embaixo)) / 2 + var(--nome));
+  }
+
+  .nomeAoFundo {
+    font-size: min(calc(165vw / var(--letras)), 12rem, calc((var(--vao) - 8px) * 1.05));
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (hover: none) and (pointer: coarse) {
+  .area {
+    --embaixo: 184px;
+  }
+}
+
+/* Celulares baixos (ou com as barras do navegador abertas): tudo mais junto. */
+@media (max-width: 599px) and (max-height: 760px) {
+  .palco {
+    padding-top: var(--esp-5);
+  }
+
+  .texto {
+    gap: 6px;
+  }
+
+  .titulo {
+    font-size: min(2.25rem, 6.4vh);
+  }
+
+  .area {
+    --embaixo: 118px;
+    min-height: 220px;
+  }
+
+  .destaques {
+    top: calc(100% + var(--esp-2));
+    font-size: 0.9375rem;
+  }
+
+  /* "Role para abrir" e a setinha lado a lado, numa linha só. */
+  :global(html.movimento) .dica {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: var(--esp-3);
+    padding-bottom: var(--esp-2);
+  }
+}
+
+/* Celular deitado: o texto de um lado e o pote do outro. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .palco {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: var(--esp-5);
+    padding-top: var(--esp-3);
+  }
+
+  .texto {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+
+  .titulo {
+    font-size: min(2.5rem, 9vh);
+  }
+
+  .legendas {
+    font-size: var(--fs-small);
+  }
+
+  .legendas :global(.lead) {
+    font-size: var(--fs-small);
+  }
+
+  .area {
+    grid-area: 1 / 2 / -1 / 3;
+    --embaixo: 104px;
+    /* Só uma folga em cima, para o aviso não cobrir a tampa. */
+    --nome: 28px;
+    min-height: 0;
+  }
+
+  .destaques {
+    top: calc(100% + var(--esp-1));
+    font-size: 0.9375rem;
+  }
+
+  /* Sem altura para o nome ao fundo. */
+  .fundo {
+    display: none;
+  }
+
+  :global(html.movimento) .dica {
+    grid-area: 2 / 1;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: var(--esp-3);
+    padding-bottom: var(--esp-2);
+  }
+}
+
+/* Ao passar o mouse, o atalho fica café, como os outros botões de contorno. */
+@media (hover: hover) {
+  .atalho:hover {
+    background: var(--cor-cacau);
+    color: var(--cor-baunilha);
+  }
+}

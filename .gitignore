@@ -1,0 +1,23 @@
+# Dependências e build (fase de construção)
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variáveis de ambiente
+.env*
+!.env.example
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+
+
+# Cópias geradas por scripts/copiar-imagens.mjs (a origem é imagens-site/)
+public/img/produtos/
+public/img/processo/

@@ -1,0 +1,136 @@
+.compra {
+  display: grid;
+  gap: var(--esp-3);
+  width: 100%;
+}
+
+.tamanhos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* O botão de opção de verdade fica invisível, mas continua no teclado e no leitor de tela. */
+.opcao input {
+  position: absolute;
+  opacity: 0;
+}
+
+.pilula {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1.5px solid var(--cor-cacau-suave);
+  border-radius: var(--raio-md);
+  background: var(--cor-creme);
+  font-size: var(--fs-small);
+  line-height: 1.2;
+  cursor: var(--cursor-clique);
+  transition:
+    background-color var(--dur-rapida) var(--curva),
+    color var(--dur-rapida) var(--curva);
+}
+
+.pilula strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+/* Selecionado: muda a cor e ganha um visto, para não depender só da cor. */
+.opcao input:checked + .pilula {
+  border-color: var(--cor-cacau);
+  background: var(--cor-cacau);
+  color: var(--cor-baunilha);
+}
+
+.opcao input:checked + .pilula span::before {
+  content: '✓ ';
+}
+
+.opcao input:focus-visible + .pilula {
+  outline: 3px solid var(--cor-canela);
+  outline-offset: 3px;
+}
+
+.unico {
+  display: flex;
+  align-items: baseline;
+  gap: var(--esp-3);
+}
+
+.unico strong {
+  color: var(--cor-marmelada);
+  font-size: var(--fs-price);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.unico span {
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+}
+
+.quantidade {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.rotuloQuantidade {
+  margin-right: auto;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.passo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--cor-cacau-suave);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: var(--cursor-clique);
+}
+
+.passo:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.numero {
+  min-width: 2ch;
+  font-weight: 800;
+  text-align: center;
+}
+
+.adicionar {
+  composes: botao primario total from '../ui/Botao.module.css';
+  font-family: inherit;
+  cursor: var(--cursor-clique);
+}
+
+/* Esgotado: vem do banco (a Rosangela marcou ou o estoque acabou). */
+.opcao input:disabled + .pilula {
+  opacity: 0.5;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.aviso {
+  color: var(--cor-cacau-suave);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-align: center;
+}

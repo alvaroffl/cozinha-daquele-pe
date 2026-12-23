@@ -1,0 +1,14 @@
+.pagina {
+  padding-block: var(--esp-8) var(--esp-secao);
+}
+
+.topo {
+  display: grid;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-7);
+}
+
+.titulo {
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+}

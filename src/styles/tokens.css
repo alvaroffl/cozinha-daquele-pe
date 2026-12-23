@@ -1,0 +1,126 @@
+/* Tokens de specs/design.md. Mudou lá, muda aqui. */
+:root {
+  /* Paleta principal */
+  --cor-baunilha: #f6ebd9;
+  --cor-cafe-com-leite: #d4b08c;
+  --cor-cacau: #4a3426;
+
+  /* Apoio */
+  --cor-canela: #a8643a;
+  --cor-marmelada: #c8702a;
+  --cor-mel: #e3b365;
+  --cor-alecrim: #55704f;
+  --cor-cereja: #8e2d3a;
+  /* Laranja do Instagram da marca. */
+  --cor-laranja: #e6883e;
+  /* Cobre dos rótulos pequenos: ~5,9:1 sobre Baunilha e ~4,9:1 sobre Kraft claro. */
+  --cor-cobre: #8f4515;
+
+  /* Neutros */
+  --cor-creme: #fbf6ec;
+  --cor-kraft: #d9c3a3;
+  --cor-kraft-claro: #e8d7be;
+  --cor-cacau-suave: #6e5443;
+  --cor-logo: #3f1d0b;
+
+  /* Estados */
+  --cor-alecrim-escuro: #475e42;
+  --cor-cacau-escuro: #3a281d;
+  --cor-cafe-com-leite-escuro: #c49d76;
+
+  /* Geleia e pote */
+  /* A geleia da cena é a de laranja, a preferida da Rosangela. */
+  --cor-geleia: var(--cor-laranja);
+  --cor-geleia-funda: #b8611f;
+  --cor-geleia-viva: #f0a05a;
+  /* Tom das frutinhas desenhadas sobre o fundo de geleia. */
+  --cor-geleia-sombra: #cf6f27;
+  /* Texto sobre a geleia. Cada sabor do carrossel troca (dados/sabores-da-cena.ts). */
+  --cor-sobre-geleia: var(--cor-logo);
+  /* Dourado da moldura do quadro, tirado do Mel. */
+  --cor-ouro: #cf9f45;
+  --cor-ouro-claro: #e9c77b;
+  --cor-ouro-escuro: #a1752a;
+  /* Prata da tampa do pote. */
+  --cor-prata: #c8c9cb;
+  --cor-prata-clara: #ebecec;
+  --cor-prata-escura: #8d9094;
+
+  /* Cor por sabor (tags) */
+  --sabor-cereja: #8e2d3a;
+  --sabor-mel: #c99a2e;
+  --sabor-marmelada: #c8702a;
+  --sabor-ambar: #b8741f;
+  --sabor-paprica: #a63d2a;
+  --sabor-citrico: #9a9a3c;
+  --sabor-alecrim: #55704f;
+
+  /* Tipografia */
+  --fonte-titulo: var(--fonte-fraunces), Georgia, 'Times New Roman', serif;
+  --fonte-texto: var(--fonte-nunito), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-assinatura: var(--fonte-pinyon), 'Brush Script MT', cursive;
+
+  --fs-display: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --fs-h2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-script: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-price: 1.25rem;
+  --fs-button: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+
+  /* Espaços */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 32px;
+  --esp-7: 48px;
+  --esp-8: 64px;
+  --esp-9: 96px;
+  --esp-10: 128px;
+  --esp-secao: clamp(64px, 10vw, 144px);
+  --margem: 16px;
+  --largura: 1200px;
+  --largura-texto: 720px;
+  --altura-cabecalho: 88px;
+
+  /* Bordas, raios e sombras */
+  --raio-sm: 8px;
+  --raio-md: 16px;
+  --raio-lg: 28px;
+  --raio-arco: 999px 999px 28px 28px;
+  --raio-pilula: 999px;
+  --borda: 1px solid var(--cor-kraft);
+  --filete: 1px solid var(--cor-cacau);
+  --sombra-1: 0 8px 24px rgba(74, 52, 38, 0.1);
+  --sombra-2: 0 14px 32px rgba(74, 52, 38, 0.16);
+
+  /* Movimento */
+  --dur-rapida: 150ms;
+  --dur-media: 250ms;
+  --dur-lenta: 600ms;
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* No celular, o cabeçalho mais baixo (o logo mantém os 72px mínimos). */
+@media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --altura-cabecalho: 80px;
+  }
+}
+
+@media (min-width: 600px) {
+  :root {
+    --margem: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --margem: 40px;
+  }
+}

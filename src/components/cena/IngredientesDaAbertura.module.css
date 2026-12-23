@@ -1,0 +1,245 @@
+/*
+ * O campo cobre o palco da abertura, atrás do pote. Cada lugar tem posição,
+ * tamanho, ângulo, desfoque, profundidade (--fundo: quanto maior, mais ele
+ * acompanha o mouse e a rolagem) e o tempo do balanço ao descer (--fase).
+ */
+.campo {
+  --mx: 0;
+  --my: 0;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sabor {
+  position: absolute;
+  inset: 0;
+}
+
+.lugar {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  opacity: var(--alfa, 0.95);
+  /*
+   * Acompanham o mouse (os da frente mais) e, com a rolagem, descem junto com
+   * a cena, balançando de um lado para o outro (cada um no seu tempo, --fase).
+   */
+  translate:
+    calc(
+      var(--mx) * var(--fundo) * 64px +
+        sin(calc(var(--p, 0) * 900deg + var(--fase, 0deg))) * var(--fundo) * 34px
+    )
+    calc(var(--my) * var(--fundo) * 44px + var(--p, 0) * (50vh + var(--fundo) * 40vh));
+  filter: blur(var(--desfoque, 0px));
+  transition: translate 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* O corpo em 3D: se inclina para o lado do mouse e gira enquanto desce. */
+.corpo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform:
+    rotateY(calc(var(--mx) * var(--fundo) * 38deg))
+    rotateX(calc(var(--my) * var(--fundo) * -32deg))
+    rotateZ(calc(var(--inclinacao, 0deg) + var(--p, 0) * var(--fundo) * 260deg));
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+ * A queda da troca de sabor fica numa camada só dela, para somar com o mouse
+ * e a rolagem. Ela também dá a perspectiva do 3D ao corpo.
+ */
+.queda {
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 700px;
+  animation: cair 1250ms linear backwards;
+  animation-delay: var(--atraso, 0ms);
+}
+
+.face,
+.espessura {
+  position: absolute;
+  inset: 0;
+}
+
+/* A face do desenho, na cor da geleia, com uma sombra macia embaixo. */
+.face {
+  color: var(--cor-geleia-funda);
+  --vazado: var(--cor-baunilha);
+  filter: drop-shadow(0 10px 10px rgb(63 29 11 / 0.22));
+}
+
+/* A espessura: cópias cheias e mais escuras, um pouco atrás da face. */
+.espessura {
+  color: color-mix(in srgb, var(--cor-geleia-funda) 62%, #3f1d0b);
+  --vazado: color-mix(in srgb, var(--cor-geleia-funda) 62%, #3f1d0b);
+}
+
+/* O desenho ocupa a caixa inteira, parado: quem anda é o lugar. */
+.corpo .desenho {
+  position: absolute;
+  color: inherit;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  transition: none;
+}
+
+/*
+ * Na troca de sabor, os novos caem do alto, cada um de uma altura, desviando
+ * um pouco para o lado (--deriva) e girando no seu sentido (--volta). Chegam
+ * borrados pela velocidade, ganham foco ao pousar, se achatam no impacto e
+ * quicam duas vezes, cada vez mais baixo.
+ */
+@keyframes cair {
+  0% {
+    opacity: 0;
+    translate: var(--deriva, 0px) calc(-1 * var(--altura, 70vh));
+    rotate: var(--volta, -180deg);
+    scale: 0.7;
+    filter: blur(6px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  48% {
+    translate: 0 0;
+    rotate: calc(var(--volta, -180deg) * -0.06);
+    scale: 1.14 0.84;
+    filter: blur(0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+
+  64% {
+    translate: 0 -11%;
+    rotate: calc(var(--volta, -180deg) * 0.03);
+    scale: 0.95 1.06;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.4);
+  }
+
+  78% {
+    translate: 0 0;
+    scale: 1.06 0.94;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+
+  88% {
+    translate: 0 -3%;
+    scale: 0.99 1.01;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.4);
+  }
+
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+/* E os do sabor anterior se soltam e caem para fora da tela, rodando. */
+.saindo .queda {
+  animation: cair-fora 600ms cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+  animation-delay: calc(var(--atraso, 0ms) / 4);
+}
+
+@keyframes cair-fora {
+  20% {
+    translate: 0 -4%;
+  }
+
+  to {
+    opacity: 0;
+    translate: calc(var(--deriva, 0px) * -0.6) 85vh;
+    rotate: calc(var(--volta, -180deg) * -0.8);
+    filter: blur(4px);
+  }
+}
+
+/* Atrás: pequenos e desfocados, perto do pote. */
+.l4 { left: 7%; top: 84%; width: clamp(28px, 4vw, 56px); --fundo: 0.3; --desfoque: 2px; --alfa: 0.5; --inclinacao: 30deg; --atraso: 420ms; --altura: 48vh; --deriva: -18px; --volta: 120deg; --fase: 40deg; }
+.l8 { right: 8%; top: 86%; width: clamp(26px, 3.6vw, 50px); --fundo: 0.3; --desfoque: 2px; --alfa: 0.5; --inclinacao: -24deg; --atraso: 360ms; --altura: 50vh; --deriva: 20px; --volta: -110deg; --fase: 180deg; }
+
+/* No meio: nítidos, em volta do pote. */
+.l1 { left: 15%; top: 40%; width: clamp(56px, 8vw, 120px); --fundo: 0.6; --inclinacao: -16deg; --atraso: 180ms; --altura: 62vh; --deriva: -30px; --volta: -200deg; --fase: 0deg; }
+.l5 { right: 14%; top: 36%; width: clamp(52px, 7vw, 108px); --fundo: 0.7; --inclinacao: 22deg; --atraso: 120ms; --altura: 66vh; --deriva: 34px; --volta: 210deg; --fase: 200deg; }
+.l3 { left: 24%; top: 58%; width: clamp(44px, 5.5vw, 84px); --fundo: 0.8; --inclinacao: 10deg; --atraso: 300ms; --altura: 58vh; --deriva: 24px; --volta: -140deg; --fase: 260deg; }
+.l7 { right: 23%; top: 60%; width: clamp(40px, 5vw, 76px); --fundo: 0.9; --inclinacao: -28deg; --atraso: 240ms; --altura: 56vh; --deriva: -26px; --volta: 150deg; --fase: 100deg; }
+
+/* Na frente: grandes, nas bordas, passando um pouco da tela, desfocados. */
+.l2 { left: -3%; top: 56%; width: clamp(96px, 14vw, 210px); --fundo: 1.3; --desfoque: 3px; --alfa: 0.8; --inclinacao: 18deg; --atraso: 0ms; --altura: 80vh; --deriva: 40px; --volta: 160deg; --fase: 140deg; }
+.l6 { right: -4%; top: 48%; width: clamp(104px, 15vw, 230px); --fundo: 1.4; --desfoque: 4px; --alfa: 0.8; --inclinacao: -20deg; --atraso: 60ms; --altura: 84vh; --deriva: -46px; --volta: -170deg; --fase: 320deg; }
+
+/* No celular: menos ingredientes, nas laterais, sem cobrir o pote nem o texto. */
+@media (max-width: 599px) {
+  .l4,
+  .l8,
+  .l3,
+  .l7 {
+    display: none;
+  }
+
+  .l1 { left: 2%; top: 34%; width: 46px; }
+  .l5 { right: 2%; top: 30%; width: 42px; }
+  .l2 { left: -8%; top: 66%; width: 84px; }
+  .l6 { right: -10%; top: 60%; width: 90px; }
+}
+
+/* Celular deitado: o texto fica à esquerda, então saem os que passariam atrás dele. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .l1,
+  .l3 {
+    display: none;
+  }
+}
+
+/*
+ * Com "menos movimento": nada de queda, nem de mouse. A rolagem continua, como
+ * a cena do pote, porque quem comanda é a própria pessoa.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .lugar {
+    translate:
+      calc(sin(calc(var(--p, 0) * 900deg + var(--fase, 0deg))) * var(--fundo) * 34px)
+      calc(var(--p, 0) * (50vh + var(--fundo) * 40vh));
+    transition: none;
+  }
+
+  .corpo {
+    transform: rotateZ(calc(var(--inclinacao, 0deg) + var(--p, 0) * var(--fundo) * 260deg));
+    transition: none;
+  }
+
+  .queda {
+    animation: aparecer 520ms ease-out backwards;
+    animation-delay: var(--atraso, 0ms);
+  }
+
+  .saindo .queda {
+    animation: sumir 200ms linear forwards;
+  }
+
+  /* Sem deslocar nada: cada ingrediente surge do desfoque, um depois do outro. */
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+    }
+  }
+
+  @keyframes sumir {
+    to {
+      opacity: 0;
+    }
+  }
+}
