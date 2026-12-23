@@ -15,6 +15,7 @@ Site e loja virtual da Cozinha D'aquele pé, marca de geleias artesanais e antep
 
 - [Visão geral](#visão-geral)
 - [Telas](#telas)
+- [Depoimento da cliente](#depoimento-da-cliente)
 - [Funcionalidades](#funcionalidades)
 - [Tecnologias](#tecnologias)
 - [Arquitetura resumida](#arquitetura-resumida)
@@ -49,6 +50,22 @@ Preços, frete e desconto são sempre recalculados no servidor. O que vem do nav
 ![Resumo do pedido antes e depois do cupom de desconto](docs/screenshots/cupom.png)
 
 As telas mostram dados fictícios de cliente.
+
+## Depoimento da cliente
+
+> Primeiramente, gostaria de agradecer pela parceria com a Cozinha D'aquele pé e pelo cuidado dedicado à criação do nosso site.
+>
+> Fazendo uma avaliação do resultado, posso dizer que fiquei muito satisfeita! O site ficou moderno, interativo e visualmente atraente, com uma excelente escolha de cores e imagens reais, que valorizam nossos produtos.
+>
+> A navegação é simples e intuitiva, facilitando a interação do cliente e tornando a experiência de compra muito prática e agradável.
+>
+> Outro ponto importante é que o site conseguiu traduzir muito bem a essência da marca D'aquele pé, transmitindo nosso conceito artesanal, o cuidado com a qualidade e a identidade acolhedora da nossa cozinha.
+>
+> Acredito que o resultado representa muito bem a nossa marca e será uma ferramenta importante para fortalecer nossa presença no mercado e aproximar ainda mais nossos clientes.
+>
+> Muito obrigada pela parceria, dedicação e profissionalismo!
+>
+> **Rosangela**, da Cozinha D'aquele pé
 
 ## Funcionalidades
 
